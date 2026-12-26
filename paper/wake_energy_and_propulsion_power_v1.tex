@@ -1,0 +1,567 @@
+
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={At Finite Power, No Hull of Fixed Width Keeps a Lasting Share of a Viscous Wake's Momentum},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bomega}{\boldsymbol{\omega}}
+\newcommand{\bOmega}{\boldsymbol{\Omega}}
+\newcommand{\bGamma}{\boldsymbol{\Gamma}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\Pomega}{\mathbb{P}_{\Omega}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spa}{\operatorname{span}}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Wake energy and the power of propulsion]{At Finite Power, No Hull of Fixed Width Keeps a Lasting Share of a Viscous Wake's Momentum}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76D05; Secondary 76B47, 35Q30, 76Z10}
+\keywords{propulsion, induced power, virtual mass, vortex wake, propeller efficiency, Rankine--Froude limit, induced drag, swirl, pulsed jets, Navier--Stokes equations, Leray--Hopf solutions}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25660634}{December 26, 2026, 16:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QSCDN.NLBPB}{mathpreprints.org/QSCDN.NLBPB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A propeller that pulls a load, a hovering rotor or a lifting wing leaves momentum and angular momentum behind in its wake, and this costs power. We bound this power from below for rigid or deforming bodies whose motion repeats periodically, directly from the three-dimensional incompressible Euler and Navier--Stokes balances. The wake is compared with a hull made of $N$ equal cells, and we prove that the virtual mass of the hull per unit length converges to that of one periodic cell as $N\to\infty$. Three results follow. First, after any finite number of periods the mean power obeys an exact lower bound in terms of the part of the wake impulse that the hull captures. Second, for an inviscid flow whose vorticity stays in the hull and whose long-time means exist, the bound holds in the limit with the true mean force and torque; for a cylindrical wake it is explicit, and it contains a term for the shaft torque. With the actuator-disk closure it gives the limits of Rankine and Froude and of a hovering rotor. A separate projection on the lift gives, with the lifting-sheet closure, those of Prandtl, Munk and Cone. Third, viscosity sets an obstruction: when the mean power, thrust and dissipation are finite, the force that a hull of fixed width captures tends to zero along a sequence of periods, and it cannot have a nonzero limit. So in the long run no such hull keeps a lasting share of the momentum that the body hands to a viscous fluid. With the closure of Rankine and Froude, the explicit bound lies below the measured power in all $27{,}463$ thrust-producing operating points of the UIUC propeller database; this comparison is an estimate, because the bound is proved for inviscid flow and because the radius and the speed of the far wake were not measured.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QSCDN.NLBPB}{mathpreprints.org/QSCDN.NLBPB} and \href{https://github.com/david44hello/paper_wake_energy_and_propulsion_power/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25660634}{doi:10.5281/zenodo.25660634} (latest \href{https://doi.org/10.5281/zenodo.25660633}{25660633}) \textperiodcentered{} \href{https://github.com/david44hello/paper_wake_energy_and_propulsion_power/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The question}
+
+A propeller that pulls a load pushes fluid backwards, and a hovering rotor or a lifting wing pushes it down. In an unbounded fluid the momentum stays in the wake, and with it a kinetic energy that the body has to supply. If the body advances with the mean speed $U$ and the fluid pushes it forward with the mean force $\bar T$, the body delivers the power $\bar T U$ to its load. How much more power must it spend?
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig1_propellers.pdf}
+\caption{The bound of Theorem~\ref{thm:cylinder} with the closure of Rankine and Froude, and wind-tunnel measurements of small propellers from the UIUC database \cite{BrandtSelig2011,Deters2014,Dantsker2020,Dantsker2022}. The comparison is an estimate: the bound is proved for inviscid flow, and the database does not contain the radius and the speed of the far wake (Section~\ref{sec:propellers}). $J$ is the advance ratio, and $C_T$ and $C_P$ are the coefficients of thrust and power. (a)~Efficiency $\eta = JC_T/C_P$ against thrust loading $T_c = \frac{8}{\pi}C_T/J^2$ for all $23{,}318$ operating points with forward speed and positive thrust; the shade shows the number of points. Red: the Rankine--Froude limit. The star marks the point that comes closest to the bound with swirl. (b)~The bound divided by the measured power. Dashed: axial term only. Blue: axial and swirl terms. Orange: hover, $4{,}145$ points. No point lies above $1$.}
+\label{fig:uiuc_data}
+\end{figure}
+
+\begin{table}[!tp]
+\centering
+\footnotesize
+\caption{Classical limits and what this paper adds.}
+\label{tab:known}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+\textbf{Classical result} & \textbf{Its assumptions} & \textbf{In this paper} \\
+\midrule
+Rankine, Froude: propeller efficiency; hovering rotor & steady inviscid uniform jet without swirl & the axial term of Theorem~\ref{thm:cylinder} with the actuator-disk closure; Theorem~\ref{thm:cylinder} adds side force, lift and shaft torque \\
+\addlinespace[2pt]
+Prandtl, Munk, Cone: least induced drag & steady inviscid flow, linearized wake in two dimensions & Theorem~\ref{thm:limit} with a projection on the lift and the lifting-sheet closure (Section~\ref{sec:classical}) \\
+\addlinespace[2pt]
+Hall and Hall: least induced power of flapping flight & periodic inviscid wake from the start & a proof that the virtual mass per unit length of a long finite hull converges to that of the periodic one (Theorem~\ref{thm:limit}), and a bound at each finite time (Theorem~\ref{thm:finite}) \\
+\addlinespace[2pt]
+(none known to us) & viscous flow for a long time & at finite mean power, thrust and dissipation, the force captured by a hull of fixed width has no nonzero limit (Theorem~\ref{thm:obstruction}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For steady inviscid flows the answers are classical. Rankine \cite{Rankine1865} and Froude \cite{Froude1889} modeled the wake as a uniform jet without swirl and found the ceiling $\eta \le 2/(1+\sqrt{1+T_c})$ for the efficiency of a propeller with the thrust loading $T_c = T/(\frac12\rho U^2A_d)$ on a disk of area $A_d$, and the least power $T^{3/2}/\sqrt{2\rho A_d}$ of a hovering rotor. Prandtl \cite{Prandtl1918}, Munk \cite{Munk1919} and Cone \cite{Cone1962} found the least induced drag of planar and nonplanar wings from a linearized wake in two dimensions. Hall and Hall \cite{HallHall1996} computed the least induced power of flapping flight with a periodic inviscid wake, and Sunada and Ellington \cite{SunadaEllington2000} and Dabiri \cite{Dabiri2006} described wakes by their added mass. We ask what follows from the three-dimensional Euler and Navier--Stokes balances themselves, for a rigid or deforming body of constant volume whose motion repeats with a period $\tau_p$, without a linearization and without a model of the wake.
+
+\subsection{Results}
+
+After $N$ periods we compare the wake with a hull $\widehat{\Omega}_N$. It consists of $N$ equal cells of length $\Lambda_w = V_w\tau_p$ in a row and of a fixed cap that contains the body. The speed $V_w$ at which the hull grows and the shape $\Omega_0$ of the cell are at our choice. A classical tensor measures how much kinetic energy an impulse costs when the vorticity lies in such a hull: the virtual mass $\fM_{\mathrm{virt}}(\widehat{\Omega}_N)$ of a rigid body of the same shape. Let $\overline{P}_{\mathrm{act}}$ be the mean power of the body and $\overline{\fF} = (\bar T,\bar F_y,\bar L,-\bar Q)$ its mean thrust, side force, lift and (with a minus sign) shaft torque.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Long hulls, Theorem~\ref{thm:limit}.} The virtual mass per unit length converges to the density $\fm_{\mathrm{virt}}^{\mathrm{per}}$ of one periodic cell.
+  \item \emph{Finite time, Theorem~\ref{thm:finite}.} For every $N\ge2$ and every viscosity $\mu\ge0$,
+  \begin{equation*}
+    \overline{P}_{\mathrm{act},N} \;\ge\; \bar{T}_N\,U + \frac{1}{2 V_w}\,(\overline{\fF}_{\mathrm{eff}}^{(N)})^T \Bigl(\frac{\fM_{\mathrm{virt}}(\widehat{\Omega}_N)}{N\Lambda_w}\Bigr)^{-1}\overline{\fF}_{\mathrm{eff}}^{(N)} + \overline{\Phi}_{f,N} - \frac{E_f(0)+E_{\mathrm{int}}(0)}{N\tau_p}.
+  \end{equation*}
+  Here $\overline{\fF}_{\mathrm{eff}}^{(N)}$ is the force that belongs to the part of the wake impulse which the hull captures, $\overline{\Phi}_{f,N}$ is the mean viscous dissipation, and the last term is the energy at the start. In a viscous flow we do not control how much impulse lies outside the hull.
+  \item \emph{Inviscid flow, Theorem~\ref{thm:inviscid}.} If $\mu=0$, the vorticity stays in the hull, the impulse of the wake balances the force on the body, and the long-time means exist, then the bound holds in the limit with the true mean force:
+  \begin{equation*}
+    \overline{P}_{\mathrm{act}} \;\ge\; \bar{T}\,U + \frac{1}{2 V_w}\,\overline{\fF}^T\bigl(\fm_{\mathrm{virt}}^{\mathrm{per}}\bigr)^{-1}\overline{\fF}.
+  \end{equation*}
+  \item \emph{Viscous flow, Theorem~\ref{thm:obstruction}.} If $\mu>0$ and the mean power, thrust and dissipation are finite, then $\overline{\fF}_{\mathrm{eff}}^{(N_j)}\to\mathbf{0}$ along a sequence $N_j\to\infty$, for every hull of fixed width and for every speed $V_w$ at which it grows. So the captured force cannot have a nonzero limit: in the long run no such hull keeps a lasting share of the momentum that the body hands to the fluid.
+  \item \emph{Cylinders and swirl, Theorem~\ref{thm:cylinder}.} For a cylindrical wake of radius $R_w$ and area $A_w = \pi R_w^2$ the bound in (c) reads
+  \begin{equation*}
+    \overline{P}_{\mathrm{act}} \;\ge\; \bar{T}\,U + \frac{\bar{T}^2}{2\rho A_w V_w} + \frac{\bar{F}_y^2 + \bar{L}^2}{4\rho A_w V_w} + \frac{\bar{Q}^2}{\rho A_w R_w^2 V_w}.
+  \end{equation*}
+  \item \emph{Pulsed jets, Theorem~\ref{thm:pulsed}.} At equal thrust and equal $V_w$, a pulsed wake can have a lower energy bound than a steady jet of the diameter of the nozzle only if it is wider than the nozzle.
+\end{enumerate}
+Section~\ref{sec:classical} derives the classical limits. With the actuator-disk closure, the axial term in (e) becomes the limit of Rankine and Froude, and the torque term makes it stricter whenever the shaft torque is not zero. The limits of Prandtl, Munk and Cone need a separate projection on the lift alone and a closure for the lifting sheet.
+
+\subsection{What the results do not say}
+
+The force in our bounds is the total mean force of the fluid on the body, with the drag. A body that swims freely at a constant mean speed has zero mean force, so the bounds concern bodies that carry, lift or pull a load. Theorem~\ref{thm:inviscid} is conditional: it assumes that the vorticity stays in the hull and that the long-time means exist. We do not construct a moving body that satisfies this with a nonzero thrust. Theorem~\ref{thm:finite} holds for viscous flows, but it bounds the power by the captured force and not by the true force. The classical limits need their usual closures for the shape and the speed of the wake. And we claim nothing about the regularity of solutions of the Navier--Stokes equations.
+
+Section~\ref{sec:setting} describes the body, the flow and the hull, and quotes two results from the companion paper \cite{GoelEnergy}, where the least energy and the least dissipation of a flow at given impulse are determined. Section~\ref{sec:theorems} states the six theorems, and Section~\ref{sec:proofs} proves them. Section~\ref{sec:classical} derives the classical limits. Section~\ref{sec:data} compares the bounds with computations and measurements, and Section~\ref{sec:discussion} discusses the limits of the theorems and an open question.
+
+\section{Setting}
+\label{sec:setting}
+
+\subsection{Notation}
+
+$\rho>0$ is the constant density of the fluid, $\mu\ge0$ its constant dynamic viscosity, and $\nu=\mu/\rho$. $L^2_\sigma(\R^3)$ is the space of divergence-free fields in $L^2(\R^3;\R^3)$, and $\dot{H}^1_\sigma(\R^3)$ is the closure of the divergence-free fields in $C_c^\infty(\R^3;\R^3)$ under the norm $\|\nabla\bu\|_{L^2(\R^3)}$. For a bounded Lipschitz open set $\Omega\subset\R^3$, $\bn_\Omega$ is the outward unit normal, $\Omega^c := \R^3\setminus\overline{\Omega}$ the exterior, and $\dot{H}^1(\Omega^c)$ the space of locally $H^1$ potentials with $\nabla\phi\in L^2(\Omega^c;\R^3)$ that vanish at infinity ($\phi/(1+|\bx|)\in L^2(\Omega^c)$). $E(\bu) = \frac{\rho}{2}\int_{\R^3}|\bu|^2\dd^3x$ is the kinetic energy and $\bE(\bu) = \frac12(\nabla\bu+(\nabla\bu)^T)$ the strain rate. We write $\bx = (x,y,z)$, $\hat{\be}_x,\hat{\be}_y,\hat{\be}_z$ for the unit vectors and $r_\perp = \sqrt{y^2+z^2}$. For symmetric matrices, $A\preceq B$ means that $B-A$ is positive semidefinite, and $\R^{n\times n}_{\succ 0}$ is the set of positive definite matrices.
+
+Let $\bu\in L^2_\sigma(\R^3)$ have a vorticity $\bomega = \nabla\times\bu$ with compact support, which may contain vortex sheets. Its linear and angular impulses $\bI,\bL\in\R^3$ are defined by
+\begin{equation*}
+  \bU\cdot\bI = \frac{\rho}{2}\int_{\R^3}\bu\cdot\nabla\times\bigl(\eta\,(\bU\times\bx)\bigr)\dd^3x, \qquad
+  \bOmega_0\cdot\bL = \frac{\rho}{3}\int_{\R^3}\bu\cdot\nabla\times\bigl(\eta\,((\bOmega_0\times\bx)\times\bx)\bigr)\dd^3x
+\end{equation*}
+for all $\bU,\bOmega_0\in\R^3$, where $\eta\in C_c^\infty(\R^3)$ equals $1$ near the support of $\bomega$. For integrable $\bomega$ these are $\bI = \frac{\rho}{2}\int\bx\times\bomega\dd^3x$ and $\bL = \frac{\rho}{3}\int\bx\times(\bx\times\bomega)\dd^3x$.
+
+\subsection{Two results on energy and dissipation}
+
+We quote two results from \cite{GoelEnergy}, where they are proved.
+
+\begin{proposition}[Virtual mass, {\cite[Theorem~1]{GoelEnergy}}]
+\label{prop:virtual}
+Let $\Omega\subset\R^3$ be a non-empty bounded Lipschitz open set whose exterior is connected and simply connected. For $\bq = (\bU,\bOmega_0)\in\R^6$ let $\bv_{\bq}(\bx) = \bU+\bOmega_0\times\bx$, let $\phi_{\bq}\in\dot{H}^1(\Omega^c)$ be the harmonic function with $\partial\phi_{\bq}/\partial n_\Omega = \bv_{\bq}\cdot\bn_\Omega$ on $\partial\Omega$, and let $\bu_{\bq}\in L^2_\sigma(\R^3)$ be equal to $\bv_{\bq}$ in $\Omega$ and to $\nabla\phi_{\bq}$ in $\Omega^c$. The virtual-mass tensor $\cM_{\mathrm{virt}}(\Omega)\in\R^{6\times6}_{\succ0}$ is defined by $\bq^T\cM_{\mathrm{virt}}(\Omega)\bq = \rho\int_{\R^3}|\bu_{\bq}|^2\dd^3x$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\bu\in L^2_\sigma(\R^3)$ have vorticity supported in $\overline{\Omega}$ (vortex sheets on $\partial\Omega$ are allowed) and impulse $\bP = (\bI,\bL)$. Then
+  \begin{equation}
+    \rho\int_{\R^3}\bu\cdot\bu_{\bq}\dd^3x = \bq\cdot\bP \quad\text{for all }\bq\in\R^6, \qquad\text{and}\qquad E(\bu) \ge \tfrac12\,\bP^T\cM_{\mathrm{virt}}(\Omega)^{-1}\bP. \label{eq:inner}
+  \end{equation}
+  \item If $\Omega_1\subset\Omega_2$ are two such sets, then $\cM_{\mathrm{virt}}(\Omega_1)\preceq\cM_{\mathrm{virt}}(\Omega_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Dissipation, {\cite[Theorem~3]{GoelEnergy}}]
+\label{prop:dissipation}
+Let $\Omega\subset\R^3$ be a non-empty bounded Lipschitz open set, and let $\bu\in\dot{H}^1_\sigma(\R^3)$ have a vorticity $\bomega\in L^2(\R^3;\R^3)$ that vanishes almost everywhere outside $\Omega$. Then
+\begin{equation*}
+  2\mu\int_{\R^3}|\bE(\bu)|^2\dd^3x = \mu\int_\Omega|\bomega|^2\dd^3x \;\ge\; \frac{4\mu}{\rho^2}\,\bI^T\bJ_{\mathrm{SZ}}(\Omega)^{-1}\bI .
+\end{equation*}
+Here $\bJ_{\mathrm{SZ}}(\Omega)$ is the positive definite $3\times3$ matrix with the entries $\int_\Omega\bw_i\cdot\bw_j\dd^3x$, where $\bw_i$ is the orthogonal projection of $\be_i\times\bx$ in $L^2(\Omega;\R^3)$ onto the divergence-free fields that are tangential on $\partial\Omega$. In particular $\be^T\bJ_{\mathrm{SZ}}(\Omega)\,\be \le \int_\Omega|\be\times\bx|^2\dd^3x$ for every unit vector $\be$.
+\end{proposition}
+
+\subsection{The body and the flow}
+
+We write $\Omega_f(t) := \R^3\setminus\overline{B(t)}$ for the region of the fluid outside a body $B(t)$, $E_f(t) = \frac{\rho}{2}\int_{\Omega_f(t)}|\bu|^2\dd^3x$ for the kinetic energy of the fluid, $\Phi_f(t) = 2\mu\int_{\Omega_f(t)}|\bE(\bu)|^2\dd^3x$ for its rate of viscous dissipation, and $\bsigma = -p\,\mathbf{I}_3+2\mu\bE(\bu)$ for the stress tensor, with the pressure $p$ and the unit matrix $\mathbf{I}_3$.
+
+Let $B(t)\subset\R^3$ ($t\ge 0$) be a smooth, non-empty, bounded, impermeable moving or deforming propulsor or lifting body that is volume-preserving on each connected component $B_j(t)$ ($\int_{\partial B_j(t)}\bv_b\cdot\bn_B\dd S = 0$), advancing at constant mean velocity $\bU = U\hat{\be}_x$ ($U\ge 0$) with a geometry that is $\tau_p$-periodic in the frame of the body ($B(t+\tau_p) = B(t)+U\tau_p\hat{\be}_x$; set $x_N := U N\tau_p$) and smooth surface velocity $\bv_b(\bx,t) = \bU + \bw_b(\bx-\bU t, t)$ ($\bw_b$ $\tau_p$-periodic in body frame). Consider a finite-energy flow $(\bu,p)$ in $\Omega_f(t)$ with $E_f(0)<\infty$ and $\bu(\bx,t)\to\mathbf{0}$ as $|\bx|\to\infty$, in either of two dynamical settings:
+\begin{itemize}
+  \item \emph{(Viscous Navier--Stokes, $\mu>0$):} $(\bu,p)$ is a finite-energy Leray--Hopf solution of the 3D incompressible Navier--Stokes equations with no-slip condition $\bu|_{\partial B(t)} = \bv_b$, having local near-boundary regularity ensuring integrable boundary stress traces $\bsigma\bn_B \in L^1_{\mathrm{loc}}([0,\infty); L^1(\partial B(t)))$ (or, for general Leray--Hopf weak solutions without pointwise stress traces, with hydrodynamic force $\bF_{\mathrm{fl}\to B}$, axial torque $Q_{\mathrm{fl}\to B,x}$, and actuation power $P_{\mathrm{act}}$ defined in the weak distributional sense via smooth compactly supported solenoidal test extensions matching $\mathbf{1}$, $\hat{\be}_x\times\bx$, and $\bw_b$ on $\partial B(t)$), obeying the integrated energy inequality $E_f(t_2)-E_f(t_1) + \int_{t_1}^{t_2}\Phi_f(t)\dd t \le \int_{t_1}^{t_2}(-U\,T(t)+P_{\mathrm{act}}(t))\dd t$ for $t_1=0$ and $t_2=N\tau_p$, $N\ge1$ \cite{Galdi2002,Temam2001}.
+  \item \emph{(Inviscid Euler, $\mu=0$):} $(\bu,p)$ is a finite-energy solution of the 3D incompressible Euler equations with impermeability $\bu\cdot\bn_B = \bv_b\cdot\bn_B$ on $\partial B(t)$, boundary pressure $p|_{\partial B(t)} \in L^1_{\mathrm{loc}}([0,\infty); L^1(\partial B(t)))$ ($\bsigma\bn_B = -p\bn_B$, $\Phi_f\equiv 0$), obeying $E_f(t_2)-E_f(t_1) \le \int_{t_1}^{t_2}(-U\,T(t)+P_{\mathrm{act}}(t))\dd t$ for $t_1=0$ and $t_2=N\tau_p$, $N\ge1$ (equality for smooth solutions).
+\end{itemize}
+Let $\tilde{\bu}(\cdot,t)\in L^2_\sigma(\R^3)$ be any $\tau_p$-periodic-in-body-frame divergence-free interior extension of $\bu$ into $B(t)$ matching $\tilde{\bu}\cdot\bn_B = \bv_b\cdot\bn_B$ on $\partial B(t)$ (with $E_{\mathrm{int}}(N\tau_p) = \frac{\rho}{2}\int_{B(N\tau_p)}|\tilde{\bu}|^2\dd^3x = E_{\mathrm{int}}(0)$). With $\bn_B$ pointing out of $B(t)$ into $\Omega_f(t)$, the fluid-on-body force, axial torque about the $x$-axis, and actuation power are $\bF_{\mathrm{fl}\to B}(t) := \int_{\partial B(t)}\bsigma\bn_B\dd S$ (thrust $T(t) := \hat{\be}_x\cdot\bF_{\mathrm{fl}\to B}(t)$), $Q_{\mathrm{fl}\to B,x}(t) := \hat{\be}_x\cdot\int_{\partial B(t)}\bx\times(\bsigma\bn_B)\dd S$, and $P_{\mathrm{act}}(t) := -\int_{\partial B(t)}\bw_b\cdot(\bsigma\bn_B)\dd S$ for integrable stress traces (and their corresponding weak distributional pairings for general Leray--Hopf solutions). Denote $N$-cycle averages over $[0,N\tau_p]$ by $\overline{\bF}_N = (\bar{T}_N,\bar{F}_{y,N},\bar{L}_N)^T$, $\bar{Q}_N = -\overline{Q}_{\mathrm{fl}\to B,x,N}$, $\overline{\fF}_N := (\bar{T}_N,\bar{F}_{y,N},\bar{L}_N,-\bar{Q}_N)^T$, $\overline{P}_{\mathrm{act},N}$, and $\overline{\Phi}_{f,N}$, and denote their $N\to\infty$ limits (when assumed to exist) by $\overline{\bF}$, $\bar{Q}$, $\overline{\fF}$, $\overline{P}_{\mathrm{act}}$, and $\overline{\Phi}_f$.
+
+\subsection{The hull of the wake}
+
+Let $\Omega_0 \subset (\R/\Lambda_w\mathbb{Z})\times\{r_\perp\le R_0\}$ be a non-empty bounded Lipschitz periodic cell of axial wavelength $\Lambda_w = V_w\tau_p > 0$ ($V_w>0$) whose periodic exterior $\cC := ((\R/\Lambda_w\mathbb{Z})\times\R^2)\setminus\overline{\Omega_0}$ is connected, let $\Omega_0^{\mathrm{cell}} := \Omega_0\cap((0,\Lambda_w)\times\R^2)$ denote one fundamental cell lift, and let $K_0 \subset [0,L_0]\times\{r_\perp\le R_K\}$ be a fixed bounded front-end body hull containing $B(0)$ ($|K_0|=O(1)$ independent of $N$). For each $N\ge 2$, form the finite wake-plus-body hull (in products of sets the axial factor stands first)
+\begin{equation}
+  \widehat{\Omega}_N := \operatorname{int}\!\left(\bigcup_{j=0}^{N-1}\bigl(\overline{\Omega_0^{\mathrm{cell}}} + (x_N - (j+1)\Lambda_w)\hat{\be}_x\bigr) \;\cup\; (\overline{K_0} + x_N\hat{\be}_x)\right),
+\end{equation}
+whose $N$ periodic wake cells occupy $[x_N-N\Lambda_w, x_N]$ behind $\overline{K_0}+x_N\hat{\be}_x\subset[x_N, x_N+L_0]\times\{r_\perp\le R_K\}$ containing $B(N\tau_p)$. In the translated coordinates where the $N$ cells occupy $[0,N\Lambda_w]$ and the body cap occupies $K_0+N\Lambda_w\hat{\be}_x\subset[N\Lambda_w,N\Lambda_w+L_0]\times\{r_\perp\le R_K\}$, define $\Omega_- := \widehat{\Omega}_N\cap\{x<\Lambda_w\}$ and $\Omega_+ := \widehat{\Omega}_N\cap\{x>(N-1)\Lambda_w\}$. We assume: (i)~for every $N\ge 2$, $\widehat{\Omega}_N$ is a bounded Lipschitz open set with connected, simply connected exterior $\widehat{\Omega}_N^c$; and (ii)~the two fixed-shape truncated end-cap exteriors $D_- := ((-\infty,\Lambda_w)\times\R^2)\setminus\overline{\Omega_-}$ and $D_+^{\mathrm{ref}} := ((-\Lambda_w,\infty)\times\R^2)\setminus(\overline{\Omega_+ - N\Lambda_w\hat{\be}_x})$ (so $D_+ := (((N-1)\Lambda_w,\infty)\times\R^2)\setminus\overline{\Omega_+} = D_+^{\mathrm{ref}} + N\Lambda_w\hat{\be}_x$) are connected Lipschitz open sets.
+
+\subsection{Captured impulse, and virtual mass per unit length}
+
+For the four $x$-independent rigid modes $\bv_{\hat{\bq}}(\bx) := \bU' + \Omega_x(\hat{\be}_x\times\bx)$ ($\hat{\bq} = (\bU',\Omega_x)^T\in\R^4$), let $\bu_{\hat{\bq},N}\in L^2_\sigma(\R^3)$ be the field $\bu_{\bq}$ of Proposition~\ref{prop:virtual} for $\Omega=\widehat{\Omega}_N$, let $\fM_{\mathrm{virt}}(\widehat{\Omega}_N)\in\R^{4\times4}$ be the block of $\cM_{\mathrm{virt}}(\widehat{\Omega}_N)$ for the components $(\bI,L_x)$, and define the \emph{captured impulse} $\tilde{\bP}_{4,\mathrm{eff}}(N\tau_p) \in \R^4$ by $\hat{\bq}\cdot\tilde{\bP}_{4,\mathrm{eff}}(N\tau_p) := \rho\int_{\R^3}\tilde{\bu}(\cdot,N\tau_p)\cdot\bu_{\hat{\bq},N}\dd^3x$ and the \emph{captured force} by $\overline{\fF}_{\mathrm{eff}}^{(N)} = (\bar T_{\mathrm{eff}}^{(N)},\bar F_{y,\mathrm{eff}}^{(N)},\bar L_{\mathrm{eff}}^{(N)},-\bar Q_{\mathrm{eff}}^{(N)})^T := -\frac{1}{N\tau_p}\tilde{\bP}_{4,\mathrm{eff}}(N\tau_p)$. Define the \emph{periodic virtual-inertia density tensor} $\fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_0;\Lambda_w) := \frac{1}{\Lambda_w}\fM_{\mathrm{virt}}^{\mathrm{cell}}(\Omega_0;\Lambda_w) \in \R^{4\times 4}_{\succ 0}$ on $\cC$ by
+\begin{equation}
+  \hat{\bq}^T\fM_{\mathrm{virt}}^{\mathrm{cell}}(\Omega_0;\Lambda_w)\,\hat{\bq} := \rho\int_{\Omega_0}|\bv_{\hat{\bq}}|^2\dd^3x + \rho\int_{\cC}|\nabla\phi_{\mathrm{per},\hat{\bq}}|^2\dd^3x,
+\end{equation}
+where $\phi_{\mathrm{per},\hat{\bq}}\in\dot{H}^1_{\mathrm{per}}(\cC)$ is the unique $\Lambda_w$-periodic harmonic potential on $\cC$ vanishing as $r_\perp\to\infty$ with $\partial_{n_{\Omega_0}}\phi_{\mathrm{per},\hat{\bq}} = \bv_{\hat{\bq}}\cdot\bn_{\Omega_0}$ on $\partial\Omega_0$. 
+
+\subsection{The balance of impulse}
+
+Let $\tilde{\bomega} = \nabla\times\tilde{\bu}$, and let $\tilde{\bP}_4(t)\in\R^4$ be the components $(\bI,L_x)$ of the impulse of $\tilde{\bu}(\cdot,t)$. We say that the flow obeys the \emph{impulse balance} if
+\begin{equation}
+  \tilde{\bP}_4(N\tau_p)-\tilde{\bP}_4(0) = -N\tau_p\overline{\fF}_N \qquad\text{for every }N\ge1: \label{eq:balance}
+\end{equation}
+the impulse of the wake changes by the momentum and the axial angular momentum that the body hands to the fluid. This is Saffman's balance for a moving body \cite{Saffman1992,WuMaZhou2006,Noca1999}, integrated over time; the terms of the interior of the body cancel by periodicity, and the moment arm in $(\bx\times\tilde{\bu})_x = y\tilde{u}_z - z\tilde{u}_y$ does not change under axial translation. It holds for smooth solutions when, on $[0,N\tau_p]$, $(1+|\bx|^2)|\tilde{\bomega}(\cdot,t)|\in L^1(\R^3)$ (or $\tilde{\bomega}$ has compact support, or $|\tilde{\bomega}|=O(|\bx|^{-5-\delta})$ uniformly with $\delta>0$) and $|\bu|=O(|\bx|^{-3})$, $|\nabla\bu|=O(|\bx|^{-4})$ uniformly. For weak solutions it is a hypothesis, understood through compactly supported divergence-free test fields that are rigid motions near the body.
+
+\section{The Theorems}
+\label{sec:theorems}
+
+\begin{theorem}[Long hulls]
+\label{thm:limit}
+In the setting of Section~\ref{sec:setting},
+  \begin{equation}
+    \lim_{N\to\infty}\frac{1}{N\Lambda_w}\,\fM_{\mathrm{virt}}(\widehat{\Omega}_N) = \fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_0;\Lambda_w). \label{eq:thm4_lim}
+  \end{equation}
+\end{theorem}
+
+\begin{theorem}[Finite time]
+\label{thm:finite}
+In the setting of Section~\ref{sec:setting}, let $\mu\ge0$ and $N\ge2$. Without any hypothesis on the support of the vorticity,
+    \begin{equation}
+      \overline{P}_{\mathrm{act},N} \;\ge\; \bar{T}_N\,U \;+\; \frac{1}{2 V_w}\,(\overline{\fF}_{\mathrm{eff}}^{(N)})^T \!\left(\frac{1}{N\Lambda_w}\fM_{\mathrm{virt}}(\widehat{\Omega}_N)\right)^{-1}\!\overline{\fF}_{\mathrm{eff}}^{(N)} \;+\; \overline{\Phi}_{f,N} \;-\; \frac{E_f(0)+E_{\mathrm{int}}(0)}{N\tau_p}. \label{eq:thm4_finite}
+    \end{equation}
+    If the flow also obeys the impulse balance \eqref{eq:balance}, then $\overline{\fF}_{\mathrm{eff}}^{(N)} = \overline{\fF}_N + \frac{1}{N\tau_p}(\Delta\bP_{\mathrm{tail}}(N\tau_p) - \tilde{\bP}_4(0))$ with the \emph{tail defect} $\Delta\bP_{\mathrm{tail}}(N\tau_p) := \tilde{\bP}_4(N\tau_p)-\tilde{\bP}_{4,\mathrm{eff}}(N\tau_p)$, which vanishes whenever $\supp(\tilde{\bomega}(\cdot,N\tau_p))\subset\overline{\widehat{\Omega}_N}$.
+\end{theorem}
+
+Up to the impulse at the start, the captured and the true mean force differ by the tail defect per unit time. For $\mu>0$ we do not control it. For $\mu=0$ it is zero when the vorticity stays in the hull.
+
+\begin{theorem}[Inviscid flow, long time]
+\label{thm:inviscid}
+In the setting of Section~\ref{sec:setting}, let $(\bu,p)$ be a finite-energy 3D Euler solution ($\mu=0$, $\Phi_f\equiv 0$) whose distributional vorticity $\tilde{\bomega}(\cdot,t)$ remains compactly supported in a bounded set uniformly on every finite time interval, and which obeys the impulse balance \eqref{eq:balance}. Assume that $\supp(\tilde{\bomega}(\cdot,N\tau_p))\subset\overline{\widehat{\Omega}_N}$ for all $N\ge 2$ and that the limits $\overline{P}_{\mathrm{act}}$ and $\overline{\fF}$ exist. Then
+    \begin{equation}
+      \overline{P}_{\mathrm{act}} \;\ge\; \bar{T}\,U \;+\; \frac{1}{2 V_w}\,\overline{\fF}^T\,\bigl(\fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_0;\Lambda_w)\bigr)^{-1}\,\overline{\fF}. \label{eq:thm4_euler}
+    \end{equation}
+\end{theorem}
+
+We do not construct a moving body whose vorticity stays in the hull for all time with a nonzero mean thrust. In a viscous flow with finite long-time means, the captured force has no nonzero limit:
+
+\begin{theorem}[Viscous flow, long time]
+\label{thm:obstruction}
+In the setting of Section~\ref{sec:setting}, let $\mu>0$, and let $\bu$ be a Leray--Hopf solution of the 3D Navier--Stokes equations with no slip. The hull $\widehat{\Omega}_N$ has a \emph{fixed radius} ($R_0$ does not depend on $N$). Then:
+    \begin{itemize}
+      \item[(i)] If the long-time means $\overline{P}_{\mathrm{act}}, \bar{T}, \overline{\Phi}_f$ exist and are finite, then there is a sequence $N_j\to\infty$ along which $\lim_{j\to\infty}\overline{\fF}_{\mathrm{eff}}^{(N_j)} = \mathbf{0}$; consequently, \emph{whenever the full limit $\overline{\fF}_{\mathrm{eff}} := \lim_{N\to\infty}\overline{\fF}_{\mathrm{eff}}^{(N)}$ exists}, necessarily $\overline{\fF}_{\mathrm{eff}} = \mathbf{0}$ identically (so the wake-energy term vanishes in the limit and \eqref{eq:thm4_finite} reduces to the energy inequality $\overline{P}_{\mathrm{act}}\ge \bar{T}U + \overline{\Phi}_f$).
+      \item[(ii)] Consequently, confinement at the ends of all periods, that is $\supp(\tilde{\bomega}(\cdot,N\tau_p))\subset\overline{\widehat{\Omega}_N}$ for all $N\ge 2$ together with the impulse balance \eqref{eq:balance} and $\overline{\fF}\neq\mathbf{0}$, is \emph{incompatible} with finite long-time means $\overline{P}_{\mathrm{act}},\bar{T},\overline{\Phi}_f < \infty$ (without requiring pointwise $\dot{H}^1$ regularity at $t=N\tau_p$).
+      \item[(iii)] The next two statements do not assume that the mean dissipation is finite. If $\tilde{\bu}(\cdot,N\tau_p)\in\dot{H}^1_\sigma(\R^3)$ and $\supp(\tilde{\bomega}(\cdot,N\tau_p))\subset\overline{\widehat{\Omega}_N}$ for all $N\ge2$, if the impulse balance \eqref{eq:balance} holds, and if $\bar{T}_N\to\bar T\neq 0$, then Proposition~\ref{prop:dissipation} gives a linear growth of the dissipation at the cycle endpoints, $\Phi_f(N\tau_p) \ge c_1 N - c_2 \to \infty$ ($c_1>0$). And confinement at almost all times, $\supp(\tilde{\bomega}(\cdot,t))\subset\overline{\Omega_{\mathrm{cont}}(t)}$ for a.e.\ $t\ge 0$ inside a fixed-radius hull $\Omega_{\mathrm{cont}}(t) \subset [x_N - C_L N\Lambda_w, x_N + L_0]\times\{r_\perp\le R_0\}$ (with a constant $C_L$, for $t\in[(N-1)\tau_p,N\tau_p]$), together with $\liminf_{t\to\infty}|\tilde{I}_x(t)|/t > 0$ for the axial impulse $\tilde{I}_x$, forces $\int_{(N-1)\tau_p}^{N\tau_p}\Phi_f(t)\dd t \ge c_1' N - c_2' \to \infty$ (and hence $\overline{\Phi}_f=\infty$).
+    \end{itemize}
+\end{theorem}
+
+The content of the theorem is part~(i). It does not assume that the vorticity is confined, and it holds for every speed $V_w>0$ at which the hull grows. When the impulse balance holds and the mean force $\overline{\fF}$ exists, Theorem~\ref{thm:finite} turns it into $\Delta\bP_{\mathrm{tail}}(N_j\tau_p)/(N_j\tau_p)\to-\overline{\fF}$: along the sequence the whole mean force belongs to impulse that the hull does not capture. Parts~(ii) and (iii) matter for weak solutions only. In a smooth flow without a body force, nonzero vorticity is analytic in space at positive times when the region of the fluid is connected, so it cannot have compact support.
+
+So in a viscous flow the wake energy gives a nontrivial bound at finite times, through \eqref{eq:thm4_finite} (heuristically, as long as diffusion has not widened the wake, $1 \ll N \ll R_0^2/(\nu\tau_p)$), whereas no periodic hull with a fixed cell $\Omega_0$ can sustain a nonzero full limit $\overline{\fF}_{\mathrm{eff}} = \lim_{N\to\infty}\overline{\fF}_{\mathrm{eff}}^{(N)}$ with finite long-time means $\overline{P}_{\mathrm{act}}, \bar{T}, \overline{\Phi}_f < \infty$ (our proof does not decide whether hulls that widen with $N$ can keep a nonzero limit).
+
+\begin{theorem}[Cylindrical wakes and swirl]
+\label{thm:cylinder}
+In the setting of Section~\ref{sec:setting}, take the reference axis along the cylinder symmetry axis $r_\perp=0$ (under transverse shifts of the reference axis, axial torque and $\fm_{\mathrm{virt}}^{\mathrm{per}}$ transform jointly by congruence, preserving the four-component quadratic form in \eqref{eq:thm4_finite}--\eqref{eq:thm4_euler}). Whenever $\Omega_0 \subset (\R/\Lambda_w\mathbb{Z})\times\{r_\perp\le R_w\}$ ($A_w = \pi R_w^2$), $\fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_0;\Lambda_w) \preceq \diag(\rho A_w, 2\rho A_w, 2\rho A_w, \frac{1}{2}\rho A_w R_w^2)$. Under the hypotheses of Theorem~\ref{thm:inviscid} this yields
+  \begin{equation}
+    \overline{P}_{\mathrm{act}} \;\ge\; \bar{T}\,U \;+\; \frac{\bar{T}^2}{2\rho A_w V_w} \;+\; \frac{\bar{F}_y^2 + \bar{L}^2}{4\rho A_w V_w} \;+\; \frac{\bar{Q}^2}{\rho A_w R_w^2 V_w}. \label{eq:thm4_cyl}
+  \end{equation}
+  For every $N\ge 2$ and $\mu\ge 0$, whenever $\widehat{\Omega}_N\subset[x_N-N\Lambda_w,x_N+L_0]\times\{r_\perp\le R_w\}$, we have $\frac{1}{N\Lambda_w}\fM_{\mathrm{virt}}(\widehat{\Omega}_N) \preceq (1+C'/N)\diag(\rho A_w, 2\rho A_w, 2\rho A_w, \frac{1}{2}\rho A_w R_w^2)$ with $C'$ independent of $N$, so \eqref{eq:thm4_finite} yields
+  \begin{align}
+    \overline{P}_{\mathrm{act},N} &\;\ge\; \bar{T}_N\,U \;+\; \frac{1}{1+C'/N}\!\left[\frac{(\bar{T}_{\mathrm{eff}}^{(N)})^2}{2\rho A_w V_w} + \frac{(\bar{F}_{y,\mathrm{eff}}^{(N)})^2 + (\bar{L}_{\mathrm{eff}}^{(N)})^2}{4\rho A_w V_w} + \frac{(\bar{Q}_{\mathrm{eff}}^{(N)})^2}{\rho A_w R_w^2 V_w}\right] \nonumber\\
+    &\quad + \overline{\Phi}_{f,N} - \frac{E_f(0)+E_{\mathrm{int}}(0)}{N\tau_p}, \label{eq:thm4_cyl_fin}
+  \end{align}
+  differing from the periodic cylinder density by $O(\|\overline{\fF}_{\mathrm{eff}}^{(N)}\|^2/N)$ whenever $\|\overline{\fF}_{\mathrm{eff}}^{(N)}\|$ is bounded.
+\end{theorem}
+
+The last theorem compares two wakes through their terms in \eqref{eq:thm4_euler}. It compares lower bounds, not the energies of real jets.
+
+\begin{theorem}[Pulsed and steady jets]
+\label{thm:pulsed}
+In the setting of Section~\ref{sec:setting}, compare the wake-energy terms of \eqref{eq:thm4_euler} at equal \emph{nonzero} axial thrust $\bar{T}\neq 0$ and wake elongation speed $V_w>0$:
+  \begin{itemize}
+    \item when transverse forces and axial torque are fixed to zero ($\overline{\fF} = (\bar{T},0,0,0)^T$), the axial wake-energy floor is $\bar{T}^2/(2V_w m_{\mathrm{eff},xx}^{\mathrm{per}})$, governed by the Schur-complement density $m_{\mathrm{eff},xx}^{\mathrm{per}}(\Omega_0;\Lambda_w) := \bigl[(\fm_{\mathrm{virt}}^{\mathrm{per}})^{-1}\bigr]_{xx}^{-1}$;
+    \item when only $\bar{T}\neq 0$ is prescribed and $(\bar{F}_y,\bar{L},\bar{Q})$ are left free (minimized over), the floor is $\bar{T}^2/(2V_w m_{\mathrm{virt},xx}^{\mathrm{per}})$, governed by the diagonal entry $m_{\mathrm{virt},xx}^{\mathrm{per}}$ (equal to $m_{\mathrm{eff},xx}^{\mathrm{per}}$ for any axisymmetric cell).
+  \end{itemize}
+  Whenever $\Omega_0\subset(\R/\Lambda_w\mathbb{Z})\times\{r_\perp\le R_{\mathrm{ring}}\}$, we have $m_{\mathrm{eff},xx}^{\mathrm{per}} \le m_{\mathrm{virt},xx}^{\mathrm{per}} \le \rho\pi R_{\mathrm{ring}}^2$. For a $\Lambda_w$-periodic array of thin circular disks of radius $R_{\mathrm{ring}}$ (defined as the monotone thin-oblate-spheroid limit $\varepsilon\to 0^+$), the periodic density satisfies the exact separated-disk asymptotic $m_{\mathrm{virt},xx}^{\mathrm{per}}(D_{R_{\mathrm{ring}}};\Lambda_w) = \frac{4}{3\pi}\mathrm{St}_w\bigl(1 + O(\mathrm{St}_w^3)\bigr)\cdot\rho\pi R_{\mathrm{ring}}^2$ as $\mathrm{St}_w := 2R_{\mathrm{ring}}/\Lambda_w \to 0^+$. Consequently, under the periodic density comparison at equal nonzero $\bar{T}$ and $V_w$, a periodic wake lowers the axial wake-energy floor below a steady cylindrical wake of nozzle diameter $D_0$ if and only if $m_{\mathrm{eff},xx}^{\mathrm{per}}(\Omega_0;\Lambda_w) > \rho\pi(D_0/2)^2$ (with zero transverse/swirl loads; or $m_{\mathrm{virt},xx}^{\mathrm{per}} > \rho\pi(D_0/2)^2$ with free transverse/swirl loads), for which radial wake expansion $R_{\mathrm{ring}} > D_0/2$ is strictly necessary (and not sufficient by itself, because the cells must also fill the axis densely enough).
+\end{theorem}
+
+\section{Proofs}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+Fix $\hat{\bq}\in\R^4$ and translate $\widehat{\Omega}_N$ by $-(x_N-N\Lambda_w)\hat{\be}_x$ so that the $N$ periodic wake cells occupy $x\in[0,N\Lambda_w]$ and the front body hull occupies $K_0 + N\Lambda_w\hat{\be}_x \subset [N\Lambda_w, N\Lambda_w+L_0]\times\{r_\perp\le R_K\}$ (note $\bv_{\hat{\bq}}(\bx) = \bU' + \Omega_x(\hat{\be}_x\times\bx)$ is invariant under axial translation). By hypothesis, for every $N\ge 2$, $\widehat{\Omega}_N$ is a bounded Lipschitz open set whose exterior $\widehat{\Omega}_N^c$ is connected and simply connected, the truncated end-cap exteriors $D_- = ((-\infty,\Lambda_w)\times\R^2)\setminus\overline{\Omega_-}$ and $D_+ = (((N-1)\Lambda_w,\infty)\times\R^2)\setminus\overline{\Omega_+} = D_+^{\mathrm{ref}} + N\Lambda_w\hat{\be}_x$ are connected Lipschitz open sets (with $D_-$ and $D_+^{\mathrm{ref}}$ strictly independent of $N$), and $\cC$ is connected. Let $\phi_{\mathrm{per},\hat{\bq}}\in\dot{H}^1_{\mathrm{per}}(\cC)$ be the unique periodic Neumann potential vanishing as $r_\perp\to\infty$ (existence and uniqueness follow from Lax--Milgram on the Hilbert space $\dot{H}^1_{\mathrm{per}}(\cC)/\R$ using $\int_{\partial\Omega_0}\bv_{\hat{\bq}}\cdot\bn_{\Omega_0}\dd S=0$, selecting the unique representative whose $n=0$ axial Fourier mode vanishes as $r_\perp\to\infty$), and define the $\Lambda_w$-periodic field $\bu_{\mathrm{per}}\in L^2_{\sigma,\mathrm{loc}}(\R^3)$ equal to $\bv_{\hat{\bq}}$ on $\Omega_0^{\mathrm{cell}}+j\Lambda_w\hat{\be}_x$ and $\nabla\phi_{\mathrm{per},\hat{\bq}}$ on $\cC$. Expanding $\phi_{\mathrm{per},\hat{\bq}}$ in axial Fourier modes on $\{r_\perp > R_0\}$ shows that the $n=0$ mode $\bar{\phi}(r_\perp,\theta)$ is 2D harmonic with $\nabla_\perp\bar{\phi}\in L^2$ (hence $\bar{\phi}=O(r_\perp^{-1})$ and $\partial_x\bar{\phi}\equiv 0$), while all $n\neq 0$ modes decay exponentially as $O(e^{-2\pi|n|r_\perp/\Lambda_w})$; hence $|u_{\mathrm{per},x}| = |\partial_x\phi_{\mathrm{per},\hat{\bq}}| \le C e^{-2\pi r_\perp/\Lambda_w}$ for $r_\perp \ge R_0+1$.
+
+\begin{itemize}
+  \item \emph{Kelvin minimum-energy upper bound ($O(1)$ end-cap harmonic matching for all $N\ge 4$):} For any $\bv\in L^2_\sigma(\R^3)$ with $\bv|_{\widehat{\Omega}_N}=\bv_{\hat{\bq}}$, extending $\phi_{\hat{\bq},N}\in\dot{H}^1(\widehat{\Omega}_N^c)$ to $\tilde{\phi}_{\hat{\bq},N}\in\dot{H}^1(\R^3)$ and using density of $C_c^\infty(\R^3)$ in $\dot{H}^1(\R^3)$ \cite{Galdi2011,GiraultRaviart1986} yields $\langle \bv - \bu_{\hat{\bq},N}, \bu_{\hat{\bq},N}\rangle_{L^2(\R^3)} = \int_{\R^3}(\bv-\bu_{\hat{\bq},N})\cdot\nabla\tilde{\phi}_{\hat{\bq},N}\dd^3x = 0$, whence
+  \begin{equation}
+    \frac{1}{\rho}\hat{\bq}^T\fM_{\mathrm{virt}}(\widehat{\Omega}_N)\hat{\bq} = \int_{\R^3}|\bu_{\hat{\bq},N}|^2\dd^3x = \int_{\R^3}|\bv|^2\dd^3x - \int_{\R^3}|\bv-\bu_{\hat{\bq},N}|^2\dd^3x \;\le\; \int_{\R^3}|\bv|^2\dd^3x. \label{eq:kelvin_orth}
+  \end{equation}
+  Let $S_{\mathrm{mid}} := (\Lambda_w,(N-1)\Lambda_w)\times\R^2$, so $\Omega_- \sqcup D_- \sqcup S_{\mathrm{mid}} \sqcup \Omega_+ \sqcup D_+$ partitions $\R^3$ up to a null set, and set $\bv_{\mathrm{core}} := \bv_{\hat{\bq}}\mathbf{1}_{\Omega_-} + \bu_{\mathrm{per}}\mathbf{1}_{S_{\mathrm{mid}}} + \bv_{\hat{\bq}}\mathbf{1}_{\Omega_+} \in L^2(\R^3;\R^3)$ (which satisfies $\bv_{\mathrm{core}}|_{\widehat{\Omega}_N} = \bv_{\hat{\bq}}$ a.e.). For $N\ge 4$, pick disjointly supported smooth axial cutoffs $\alpha\in C^\infty([\Lambda_w,2\Lambda_w])$ with $\alpha\equiv 1$ on $[\Lambda_w,\frac{5}{4}\Lambda_w]$ and $\alpha\equiv 0$ near $2\Lambda_w$, and $\beta\in C^\infty([(N-2)\Lambda_w,(N-1)\Lambda_w])$ with $\beta\equiv 0$ near $(N-2)\Lambda_w$ and $\beta\equiv 1$ on $[(N-\frac{5}{4})\Lambda_w,(N-1)\Lambda_w]$, and define two end-localized $L^2(\R^3;\R^3)$ fields:
+  \begin{align*}
+    \bG_- &:= \bv_{\hat{\bq}}\mathbf{1}_{\Omega_-} + \alpha(x)\bu_{\mathrm{per}}\mathbf{1}_{(\Lambda_w,2\Lambda_w)\times\R^2}, \\
+    \bG_+ &:= \bv_{\hat{\bq}}\mathbf{1}_{\Omega_+} + \beta(x)\bu_{\mathrm{per}}\mathbf{1}_{((N-2)\Lambda_w,(N-1)\Lambda_w)\times\R^2}.
+  \end{align*}
+  Observe that $\bv_{\mathrm{core}} - \bG_- - \bG_+ = \gamma_N(x)\bu_{\mathrm{per}}$, where $\gamma_N := (1-\alpha-\beta)\mathbf{1}_{(\Lambda_w,(N-1)\Lambda_w)} \in C_c^\infty((\Lambda_w,(N-1)\Lambda_w))$. Since $\nabla\cdot\bu_{\mathrm{per}}=0$ in $\mathcal{D}'(\R^3)$, every $\varphi\in C_c^\infty(\R^3)$ obeys the \emph{exact} identity (regardless of how $\Omega_0$ meets $\{x=\Lambda_w\}$ or $\{x=(N-1)\Lambda_w\}$)
+  \begin{equation}
+    \int_{\R^3}\bv_{\mathrm{core}}\cdot\nabla\varphi\dd^3x = -L_-(\varphi) - L_+(\varphi), \label{eq:vcore_exact}
+  \end{equation}
+  where
+  \begin{align*}
+    L_-(\varphi) &:= -\int_{\R^3}\bigl(\bG_-\cdot\nabla\varphi + \alpha'(x)u_{\mathrm{per},x}\varphi\bigr)\dd^3x, \\
+    L_+(\varphi) &:= -\int_{\R^3}\bigl(\bG_+\cdot\nabla\varphi + \beta'(x)u_{\mathrm{per},x}\varphi\bigr)\dd^3x.
+  \end{align*}
+  Check that $L_-(\varphi)$ depends \emph{only} on $\varphi|_{D_-}$: on the open complement $U_- := \R^3\setminus\overline{D_-} = \operatorname{int}(\overline{\Omega_-}\cup[\Lambda_w,\infty)\times\R^2)$, $\bG_-$ coincides with the globally divergence-free field $\bu_{\mathrm{per}}$ on $U_-\cap\{x<\frac{5}{4}\Lambda_w\}$ (including across $\{x=\Lambda_w\}\cap\overline{\Omega_-}$) and equals $\alpha(x)\bu_{\mathrm{per}}$ on $\{x>\Lambda_w\}$, so $\nabla\cdot\bG_- = \alpha'(x)u_{\mathrm{per},x}$ in $\mathcal{D}'(U_-)$. Hence $\int_{\R^3}(\bG_-\cdot\nabla\eta + \alpha'u_{\mathrm{per},x}\eta)\dd^3x = 0$ for every $\eta\in C_c^\infty(U_-)$, and by approximation in the Lipschitz open set $U_-$ (using $\bG_-\in L^2$ and $(1+|\bx|)\alpha'u_{\mathrm{per},x}\in L^2$ from the exponential decay of $u_{\mathrm{per},x}$) for every $\eta\in\dot{H}^1(\R^3)$ vanishing a.e.\ on $D_-$. Symmetrically, on $U_+ := \R^3\setminus\overline{D_+}$, $\bG_+$ coincides with $\bu_{\mathrm{per}}$ across $\{x=(N-1)\Lambda_w\}\cap U_+$ and with $\bv_{\hat{\bq}}$ across $\{x=N\Lambda_w\}\cap U_+$, so $\nabla\cdot\bG_+ = \beta'(x)u_{\mathrm{per},x}$ in $\mathcal{D}'(U_+)$ and $L_+(\varphi)$ depends only on $\varphi|_{D_+}$.
+
+  Fixing $A>\max(R_0,R_K,L_0,\Lambda_w)+2$, because $D_-$ is a connected Lipschitz domain independent of $N$, any $\varphi\in C_c^\infty(\overline{D_-})$ extends via Poincar\'e--Wirtinger plus Stein's Lipschitz extension on $D_-\cap B_{2A}$ followed by even reflection across $\{x=\Lambda_w\}$ to $\tilde{\varphi}\in\dot{H}^1(\R^3)$ agreeing with $\varphi$ on $D_-$ and satisfying $\|\nabla\tilde{\varphi}\|_{L^2(\R^3)}\le C_0\|\nabla\varphi\|_{L^2(D_-)}$ ($C_0$ independent of $N$). By the 3D Hardy inequality $\|\tilde{\varphi}/(1+|\bx|)\|_{L^2(\R^3)}\le 2\|\nabla\tilde{\varphi}\|_{L^2(\R^3)}$,
+  \begin{align*}
+    |L_-(\varphi)| &= \left|\int_{\R^3}\bigl(\bG_-\cdot\nabla\tilde{\varphi} + \alpha'(x)u_{\mathrm{per},x}\tilde{\varphi}\bigr)\dd^3x\right| \\
+    &\le \Bigl(\|\bG_-\|_{L^2} + 2\|(1+|\bx|)\alpha'u_{\mathrm{per},x}\|_{L^2}\Bigr)\|\nabla\tilde{\varphi}\|_{L^2(\R^3)} \;\le\; C_-\|\nabla\varphi\|_{L^2(D_-)},
+  \end{align*}
+  with $C_-$ strictly independent of $N$. Since the Hardy bound makes $\|\nabla\varphi\|_{L^2(D_-)}$ a complete Hilbert norm on $\dot{H}^1(D_-)$ (the closure of $C_c^\infty(\overline{D_-})$ under $\|\nabla\varphi\|_{L^2(D_-)}$), the Riesz representation theorem yields a unique $\psi_-\in\dot{H}^1(D_-)$ with $\int_{D_-}\nabla\psi_-\cdot\nabla\varphi = L_-(\varphi)$ for all $\varphi\in\dot{H}^1(D_-)$ and $\|\nabla\psi_-\|_{L^2(D_-)}\le C_-$. Symmetrically (centering the translation-invariant Hardy weight at $N\Lambda_w\hat{\be}_x$ on $D_+ = D_+^{\mathrm{ref}}+N\Lambda_w\hat{\be}_x$), there exists a unique $\psi_+\in\dot{H}^1(D_+)$ with $\int_{D_+}\nabla\psi_+\cdot\nabla\varphi = L_+(\varphi)$ and $\|\nabla\psi_+\|_{L^2(D_+)}\le C_+$ independent of $N$. Setting $\bv_N := \bv_{\mathrm{core}} + \nabla\psi_-\mathbf{1}_{D_-} + \nabla\psi_+\mathbf{1}_{D_+} \in L^2(\R^3;\R^3)$, \eqref{eq:vcore_exact} gives $\int_{\R^3}\bv_N\cdot\nabla\varphi\dd^3x = (-L_-(\varphi)-L_+(\varphi)) + L_-(\varphi) + L_+(\varphi) = 0$ for every $\varphi\in C_c^\infty(\R^3)$, so $\bv_N\in L^2_\sigma(\R^3)$ with $\bv_N|_{\widehat{\Omega}_N} = \bv_{\hat{\bq}}$ and
+  \begin{align}
+    \int_{\R^3}|\bv_N|^2\dd^3x &= (N-2)\cdot\frac{1}{\rho}\hat{\bq}^T\fM_{\mathrm{virt}}^{\mathrm{cell}}\hat{\bq} + \int_{\Omega_-\cup\Omega_+}|\bv_{\hat{\bq}}|^2\dd^3x + \|\nabla\psi_-\|_{L^2(D_-)}^2 + \|\nabla\psi_+\|_{L^2(D_+)}^2 \nonumber\\
+    &= N\cdot\frac{1}{\rho}\hat{\bq}^T\fM_{\mathrm{virt}}^{\mathrm{cell}}\hat{\bq} + O(1). \label{eq:vN_energy}
+  \end{align}
+  By \eqref{eq:kelvin_orth}, $\limsup_{N\to\infty}\frac{1}{N\Lambda_w}\hat{\bq}^T\fM_{\mathrm{virt}}(\widehat{\Omega}_N)\hat{\bq} \le \hat{\bq}^T\fm_{\mathrm{virt}}^{\mathrm{per}}\hat{\bq}$.
+
+  \item \emph{Dirichlet maximization lower bound (compactly supported $H^1$ cutoff):} By the Dirichlet variational principle for added mass \cite{Lamb1932,PolyaSzego1951},
+  \begin{equation*}
+    \frac{1}{\rho}\hat{\bq}^T\fM_{\mathrm{add}}(\widehat{\Omega}_N)\hat{\bq} = \sup_{\psi\in\dot{H}^1(\widehat{\Omega}_N^c)}\left\{-2\langle\bv_{\hat{\bq}}\cdot\bn_{\widehat{\Omega}_N},\psi\rangle_{H^{-1/2},H^{1/2}} - \int_{\widehat{\Omega}_N^c}|\nabla\psi|^2\dd^3x\right\}.
+  \end{equation*}
+  Choose smooth cutoffs $\zeta_N\in C_c^\infty((\Lambda_w,(N-1)\Lambda_w))$ equal to $1$ on $[L_1,N\Lambda_w-L_1]$ (for $N\ge 7$, with $L_1 := \lceil N^{1/2}\rceil\Lambda_w$ so $2L_1 < N\Lambda_w$, $|\zeta_N'|\le 2/L_1$) and $\xi_N\in C_c^\infty([0,\infty))$ equal to $1$ on $[0,R_N]$ and $0$ on $[2R_N,\infty)$ ($R_N := N\Lambda_w > R_0$, $|\xi_N'|\le 2/R_N$). Since $\phi_{\mathrm{per},\hat{\bq}}\in H^1_{\mathrm{loc}}(\cC)$ and $\operatorname{supp}(\zeta_N\xi_N)$ lies inside $(\Lambda_w,(N-1)\Lambda_w)\times\{r_\perp\le 2R_N\}$ where $\widehat{\Omega}_N^c$ agrees with the periodic lift of $\cC$, the product $\psi_N(\bx) := \zeta_N(x)\xi_N(r_\perp)\phi_{\mathrm{per},\hat{\bq}}(\bx)$ belongs to $H^1(\widehat{\Omega}_N^c)$ with compact support in $\overline{\widehat{\Omega}_N^c}$, hence $\psi_N\in\dot{H}^1(\widehat{\Omega}_N^c)$. Because $|\phi_{\mathrm{per}}|\le C(r_\perp^{-1}+e^{-2\pi r_\perp/\Lambda_w})$ for $r_\perp>R_0+1$ and $\phi_{\mathrm{per}}\in L^2(\cC\cap\{r_\perp\le R_0+1\})$, the cutoff gradient errors vanish: $\int|\zeta_N'\xi_N\phi_{\mathrm{per}}|^2 \le O(L_1^{-1}\ln N) = O(N^{-1/2}\ln N)\to 0$, $\int|\zeta_N\xi_N'\phi_{\mathrm{per}}|^2 \le O(N R_N^{-2}) = O(N^{-1})\to 0$, cross-terms are $o(N)$ by Cauchy--Schwarz, and the boundary duality pairing agrees with $2N\int_{\cC}|\nabla\phi_{\mathrm{per}}|^2$ up to $O(N^{1/2})$. Hence $\liminf_{N\to\infty}\frac{1}{N\Lambda_w}\hat{\bq}^T\fM_{\mathrm{virt}}(\widehat{\Omega}_N)\hat{\bq} \ge \hat{\bq}^T\fm_{\mathrm{virt}}^{\mathrm{per}}\hat{\bq}$. Polarizing proves \eqref{eq:thm4_lim}.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Dividing the integrated energy inequality on $[0,N\tau_p]$ by $N\tau_p$ gives $\overline{P}_{\mathrm{act},N} \ge \bar{T}_N U + \frac{E_f(N\tau_p)-E_f(0)}{N\tau_p} + \overline{\Phi}_{f,N}$. Since $\tilde{E}(N\tau_p) = E_f(N\tau_p) + E_{\mathrm{int}}(0)$, orthogonal $L^2(\R^3)$ projection of $\tilde{\bu}(\cdot,N\tau_p)$ onto $\spa\{\bu_{\hat{\bq},N}:\hat{\bq}\in\R^4\}$ yields \eqref{eq:thm4_finite} unconditionally for every $N\ge 2$. The second statement is \eqref{eq:balance} divided by $N\tau_p$, with the definitions of $\overline{\fF}_{\mathrm{eff}}^{(N)}$ and of the tail defect. By \eqref{eq:inner} the tail defect vanishes when the vorticity lies in the closure of the hull.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inviscid}]
+Uniform compact support on $[0,N\tau_p]$ supplies finite $\tilde{\bP}_4(0)$, the impulse balance gives $\tilde{\bP}_4(N\tau_p)-\tilde{\bP}_4(0) = -N\tau_p\overline{\fF}_N$, and the confinement $\supp(\tilde{\bomega}(\cdot,N\tau_p))\subset\overline{\widehat{\Omega}_N}$ eliminates the endpoint tail defect $\Delta\bP_{\mathrm{tail}}(N\tau_p)=\mathbf{0}$ (by \eqref{eq:inner}), so $\overline{\fF}_{\mathrm{eff}}^{(N)} = \overline{\fF}_N - \tilde{\bP}_4(0)/(N\tau_p)\to\overline{\fF}$; letting $N\to\infty$ in \eqref{eq:thm4_finite} via \eqref{eq:thm4_lim} proves \eqref{eq:thm4_euler}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+Assume $\mu>0$, no-slip $\bu|_{\partial B(t)}=\bv_b$ and fixed $R_0$, and set $t_N := N\tau_p$.
+\begin{itemize}
+  \item \emph{Proof of~(i):} Let the limits $\overline{P}_{\mathrm{act}}, \bar{T}, \overline{\Phi}_f$ be finite. From the integrated energy inequality, $\|\tilde{\bu}(t_N)\|_{L^2(\R^3)} = O(N^{1/2})$. Because $\frac{1}{N\tau_p}\int_0^{N\tau_p}\Phi_f(t)\dd t \to \overline{\Phi}_f < \infty$, there exists an infinite subsequence $N_j\to\infty$ such that $\int_{t_{N_j-1}}^{t_{N_j}}\|\bE(\bu(t))\|_{L^2(\Omega_f(t))}^2\dd t \le C_1$ uniformly in $j$. Choose a smooth $\tau_p$-periodic-in-body-frame divergence-free interior lifting $\hat{\bu}_{\mathrm{int}}$ of $\bv_b$ inside $B(t)$ and set $\hat{\bu}:=\bu$ in $\Omega_f(t)$, $\hat{\bu}:=\hat{\bu}_{\mathrm{int}}$ in $B(t)$; by no-slip, $\hat{\bu}\in L^2_{\mathrm{loc}}(0,\infty;\dot{H}^1_\sigma(\R^3))$. The Bobyleff--Forsyth identity $\|\nabla\hat{\bu}\|_{L^2(\R^3)}^2 = 2\|\bE(\hat{\bu})\|_{L^2(\R^3)}^2$ and 3D Sobolev embedding $\|\hat{\bu}\|_{L^6(\R^3)}\le C_S\|\nabla\hat{\bu}\|_{L^2(\R^3)}$ yield
+  \begin{equation*}
+    \int_{t_{N_j-1}}^{t_{N_j}}\|\bu(t)\|_{L^6(\Omega_f(t))}^2\dd t \;\le\; C_S^2\int_{t_{N_j-1}}^{t_{N_j}}\left(\frac{\Phi_f(t)}{\mu} + O(1)\right)\dd t \;\le\; C_2
+  \end{equation*}
+  uniformly in $j$. Fix $\hat{\bq}\in\R^4$ and $\varepsilon>0$. Smooth transversely compact $\Lambda_w$-periodic curls $\{\nabla\times\bA : \bA\in C_c^\infty((\R/\Lambda_w\mathbb{Z})\times\R^2;\R^3)\}$ are dense in $L^2_\sigma((\R/\Lambda_w\mathbb{Z})\times\R^2)$ (any $\bh\in L^2_\sigma$ orthogonal to all such curls satisfies $\nabla\times\bh=\mathbf{0}$ and $\nabla\cdot\bh=0$, so its Fourier transform in $(y,z)$ and Fourier series in $x$ vanish a.e., forcing $\bh\equiv\mathbf{0}$). Choose $\bA_\varepsilon\in C_c^\infty((\R/\Lambda_w\mathbb{Z})\times\R^2;\R^3)$ such that $\mathbf{g}_{\mathrm{per},\varepsilon} := \nabla\times\bA_\varepsilon$ satisfies $\|\mathbf{g}_{\mathrm{per},\varepsilon}-\bu_{\mathrm{per}}\|_{L^2((0,\Lambda_w)\times\R^2)}\le\varepsilon$. Pick a fixed integer $M_0$ independent of $N$ large enough that the body $B(t)$ remains outside $[x_N-(N-M_0+1)\Lambda_w,\, x_N-(M_0-1)\Lambda_w]$ throughout the cycle $[t_{N-1},t_N]$, take a smooth cutoff $\chi_N\in C_c^\infty(\R)$ equal to $1$ on $[x_N-(N-M_0)\Lambda_w,\, x_N-M_0\Lambda_w]$ and $0$ outside $[x_N-(N-M_0+1)\Lambda_w,\, x_N-(M_0-1)\Lambda_w]$ with $|\chi_N'|, |\chi_N''| = O(1)$, and set $\mathbf{g}_N(\bx) := \nabla\times\bigl(\chi_N(x)\bA_\varepsilon(\bx - (x_N-N\Lambda_w)\hat{\be}_x)\bigr)\in C_{c,\sigma}^\infty(\bigcap_{t\in[t_{N-1},t_N]}\Omega_f(t))$. Since $\mathbf{g}_N$ is uniformly bounded on a support of volume $O_\varepsilon(N)$, we have $\|\mathbf{g}_N\|_{L^{6/5}} = O_\varepsilon(N^{5/6})$, $\|\nabla\mathbf{g}_N\|_{L^{3/2}} = O_\varepsilon(N^{2/3})$, and $\|\nabla\mathbf{g}_N\|_{L^2} = O_\varepsilon(N^{1/2})$. On each good cycle $[t_{N_j-1},t_{N_j}]$, pick $s_j\in[t_{N_j-1},t_{N_j}]$ with $\|\bu(s_j)\|_{L^6}\le (C_2/\tau_p)^{1/2}$; H\"older's inequality gives $|\langle\bu(s_j),\mathbf{g}_{N_j}\rangle| = O_\varepsilon(N_j^{5/6})$. Testing the weak Navier--Stokes momentum equation on $[s_j,t_{N_j}]$ against the time-independent interior test field $\mathbf{g}_{N_j}$ yields
+  \begin{align*}
+    \bigl|\langle\bu(t_{N_j}),\mathbf{g}_{N_j}\rangle - \langle\bu(s_j),\mathbf{g}_{N_j}\rangle\bigr| &\;\le\; \|\nabla\mathbf{g}_{N_j}\|_{L^{3/2}}\int_{t_{N_j-1}}^{t_{N_j}}\|\bu\|_{L^6}^2\dd t \\
+    &\quad + 2\nu\|\nabla\mathbf{g}_{N_j}\|_{L^2}\tau_p^{1/2}\!\left(\int_{t_{N_j-1}}^{t_{N_j}}\|\bE(\bu)\|_{L^2}^2\dd t\right)^{\!1/2} = O_\varepsilon(N_j^{2/3}),
+  \end{align*}
+  whence $|\langle\tilde{\bu}(t_{N_j}),\mathbf{g}_{N_j}\rangle| = O_\varepsilon(N_j^{5/6}) = o_\varepsilon(N_j)$. Meanwhile, combining \eqref{eq:kelvin_orth}, \eqref{eq:vN_energy}, and \eqref{eq:thm4_lim} gives $\|\bv_N - \bu_{\hat{\bq},N}\|_{L^2(\R^3)}^2 = \|\bv_N\|_{L^2}^2 - \|\bu_{\hat{\bq},N}\|_{L^2}^2 = o(N)$, and comparing $\bv_N$ with $\mathbf{g}_N$ cell-by-cell yields $\limsup_{N\to\infty} N^{-1/2}\|\bu_{\hat{\bq},N}-\mathbf{g}_N\|_{L^2(\R^3)} \le \varepsilon$. Therefore,
+  \begin{align*}
+    \limsup_{j\to\infty}|\hat{\bq}\cdot\overline{\fF}_{\mathrm{eff}}^{(N_j)}| &= \limsup_{j\to\infty}\frac{\rho|\langle\tilde{\bu}(t_{N_j}),\bu_{\hat{\bq},N_j}\rangle|}{N_j\tau_p} \\
+    &\le \limsup_{j\to\infty}\frac{\rho\|\tilde{\bu}(t_{N_j})\|_{L^2}}{\sqrt{N_j}\tau_p}\cdot\frac{\|\bu_{\hat{\bq},N_j}-\mathbf{g}_{N_j}\|_{L^2}}{\sqrt{N_j}} \;\le\; C\varepsilon.
+  \end{align*}
+  Letting $\varepsilon\to 0^+$ for arbitrary $\hat{\bq}\in\R^4$ proves $\lim_{j\to\infty}\overline{\fF}_{\mathrm{eff}}^{(N_j)} = \mathbf{0}$, and hence $\overline{\fF}_{\mathrm{eff}} = \mathbf{0}$ whenever the full limit exists.
+  \item \emph{Proof of~(ii) and (iii):} Under the confinement $\supp(\tilde{\bomega}(\cdot,t_N))\subset\overline{\widehat{\Omega}_N}$ ($N\ge 2$) and the impulse balance \eqref{eq:balance}, equation \eqref{eq:inner} gives $\overline{\fF}_{\mathrm{eff}}^{(N)} = \overline{\fF}_N - \tilde{\bP}_4(0)/(N\tau_p) \to \overline{\fF}$, directly contradicting $\overline{\fF}_{\mathrm{eff}}^{(N_j)}\to\mathbf{0}$ from~(i) whenever $\overline{\fF}\neq\mathbf{0}$ and $\overline{P}_{\mathrm{act}},\bar{T},\overline{\Phi}_f<\infty$. This proves~(ii). For~(iii), if $\tilde{\bu}(\cdot,t_N)\in\dot{H}^1_\sigma(\R^3)$ at cycle endpoints with endpoint confinement and $\bar{T}\neq 0$, then using the smooth interior lifting $\hat{\bu}\in\dot{H}^1_\sigma(\R^3)$, $\Phi_f(t_N) = \mu\int_{\widehat{\Omega}_N}|\hat{\bomega}(\cdot,t_N)|^2\dd^3x - O(1)$ and $|\hat{I}_x(t_N)-\tilde{I}_x(t_N)| = O(1)$; since $\hat{\be}_x^T\bJ_{\mathrm{SZ}}(\widehat{\Omega}_N)\hat{\be}_x \le \int_{\widehat{\Omega}_N}r_\perp^2\dd^3x \le C_J N + O(1)$ and $\bI^T\bJ_{\mathrm{SZ}}^{-1}\bI \ge I_x^2 / J_{\mathrm{SZ},xx}$, Proposition~\ref{prop:dissipation} gives $\Phi_f(t_N) \ge \frac{4\mu}{\rho^2}\frac{(N\tau_p|\bar{T}_N|-O(1))^2}{C_J N+O(1)} - O(1) \ge c_1 N - c_2 \to \infty$ ($c_1>0$), and for continuous confinement for a.e.\ $t$ together with $\liminf_{t\to\infty}|\tilde{I}_x(t)|/t>0$, enclosing $\Omega_{\mathrm{cont}}(t)\cup B(t)$ inside a smooth bounded cylinder of fixed radius $\max(R_0,R_K,R_B)+1$, where $R_B := \sup_{s\in[0,\tau_p],\,\bx\in B(s)}r_\perp(\bx)$, and of axial length $O(N\Lambda_w)$ over $t\in[t_{N-1},t_N]$ applies Proposition~\ref{prop:dissipation} to $\hat{\bu}(\cdot,t)$ and yields $\int_{t_{N-1}}^{t_N}\Phi_f(t)\dd t\to\infty$ (hence $\overline{\Phi}_f=\infty$).
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cylinder}]
+For the circular cylinder $\Omega_{\mathrm{cyl}} = (\R/\Lambda_w\mathbb{Z})\times\{r_\perp<R_w\}$, $\phi_{\mathrm{per},x}\equiv 0$, $\phi_{\mathrm{per},\Omega_x}\equiv 0$, and $\phi_{\mathrm{per},y}=-R_w^2 y/r_\perp^2$, $\phi_{\mathrm{per},z}=-R_w^2 z/r_\perp^2$, so $\fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_{\mathrm{cyl}}) = \diag(\rho A_w, 2\rho A_w, 2\rho A_w, \frac{1}{2}\rho A_w R_w^2)$. The monotonicity in Proposition~\ref{prop:virtual}(b) and \eqref{eq:thm4_lim} yield \eqref{eq:thm4_cyl}, while the $O(1)$ upper bound \eqref{eq:vN_energy} applied to the enclosing finite cylinder $[x_N-N\Lambda_w,x_N+L_0]\times\{r_\perp<R_w\}$ (enlarging $C'$ if needed to cover the two fixed cases $N=2,3$) gives $\frac{1}{N\Lambda_w}\fM_{\mathrm{virt}}(\widehat{\Omega}_N) \preceq (1+C'/N)\fm_{\mathrm{virt}}^{\mathrm{per}}(\Omega_{\mathrm{cyl}})$ and hence \eqref{eq:thm4_cyl_fin} by Loewner inversion \cite{HornJohnson2013}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pulsed}]
+The block Schur complement \cite{HornJohnson2013} gives $m_{\mathrm{eff},xx}^{\mathrm{per}} = m_{\mathrm{virt},xx}^{\mathrm{per}} - \mathbf{m}_{xJ}\mathbf{m}_{JJ}^{-1}\mathbf{m}_{Jx} \le m_{\mathrm{virt},xx}^{\mathrm{per}} \le \rho\pi R_{\mathrm{ring}}^2$ (with $m_{\mathrm{eff},xx}^{\mathrm{per}} = m_{\mathrm{virt},xx}^{\mathrm{per}}$ for any axisymmetric cell, whereas $m_{\mathrm{virt},xx}^{\mathrm{per}} < \rho\pi R_{\mathrm{ring}}^2$ whenever $\Omega_0$ is a proper subset of the enclosing cylinder), while minimizing $\overline{\fF}^T(\fm_{\mathrm{virt}}^{\mathrm{per}})^{-1}\overline{\fF}$ over free $(\bar{F}_y,\bar{L},\bar{Q})$ at fixed $\bar{T}$ gives $\bar{T}^2/m_{\mathrm{virt},xx}^{\mathrm{per}}$. For the separated thin-disk asymptotic, consider the $\Lambda_w$-periodic array of oblate spheroids $\Omega_\varepsilon = \{(x-\Lambda_w/2)^2/(\varepsilon R)^2 + r_\perp^2/R^2 < 1\}$ ($R:=R_{\mathrm{ring}}$, $\varepsilon\in(0,1)$, $\Lambda_w > 4R$). By domain monotonicity, $M_{\mathrm{virt},xx}^{\mathrm{cell}}(D_R;\Lambda_w) := \lim_{\varepsilon\to 0^+}M_{\mathrm{virt},xx}^{\mathrm{cell}}(\Omega_\varepsilon;\Lambda_w)$ exists. Let $\bu_{\mathrm{iso},\varepsilon} = \nabla\phi_{\mathrm{iso},\varepsilon}$ (outside $\Omega_\varepsilon$) be the isolated axial virtual-mass field of $\Omega_\varepsilon$ with axisymmetric Stokes streamfunction $\Psi_{\mathrm{iso},\varepsilon}$ ($\bu_{\mathrm{iso},\varepsilon} = \nabla\times((\Psi_{\mathrm{iso},\varepsilon}/r_\perp)\be_\theta)$). Since $\Omega_\varepsilon\subset B_R$, the exterior dipole strength is uniformly bounded in $\varepsilon$, so $|\phi_{\mathrm{iso},\varepsilon}|, |\Psi_{\mathrm{iso},\varepsilon}/r_\perp| \le C R^3/|\br|^2$ and $|\bu_{\mathrm{iso},\varepsilon}|\le C R^3/|\br|^3$ for $|\br|\ge 2R$ (centered at $(\Lambda_w/2,0,0)$). Choosing a smooth radial cutoff $\eta\in C_c^\infty(\R^3)$ equal to $1$ on $B_{\Lambda_w/4}$ and $0$ outside $B_{\Lambda_w/2}$ ($|\nabla\eta|\le 8/\Lambda_w$), testing the periodic Kelvin minimum-energy principle with $\bv_{\mathrm{per},\varepsilon} := \nabla\times(\eta(\Psi_{\mathrm{iso},\varepsilon}/r_\perp)\be_\theta) \in L^2_\sigma((\R/\Lambda_w\mathbb{Z})\times\R^2)$ (vanishing near $x=0,\Lambda_w$ and equal to $\hat{\be}_x$ on $\Omega_\varepsilon$) gives $M_{\mathrm{virt},xx}^{\mathrm{cell}}(\Omega_\varepsilon;\Lambda_w) \le M_{\mathrm{virt},xx}^{\mathrm{iso}}(\Omega_\varepsilon) + C\rho R^3(R/\Lambda_w)^3$, while testing the periodic Dirichlet principle with $\psi_{\mathrm{per},\varepsilon} := \eta\phi_{\mathrm{iso},\varepsilon}\in H^1_{\mathrm{per}}(\cC_\varepsilon)$ gives $M_{\mathrm{virt},xx}^{\mathrm{cell}}(\Omega_\varepsilon;\Lambda_w) \ge M_{\mathrm{virt},xx}^{\mathrm{iso}}(\Omega_\varepsilon) - C\rho R^3(R/\Lambda_w)^3$. Letting $\varepsilon\to 0^+$ by the added mass of a thin disk (\cite{Lamb1932}, \S108; $M_{\mathrm{virt},xx}^{\mathrm{iso}}(\Omega_\varepsilon)\to\frac{8}{3}\rho R^3$) and dividing by $\Lambda_w$ yields $m_{\mathrm{virt},xx}^{\mathrm{per}}(D_R;\Lambda_w) = \frac{4}{3\pi}\mathrm{St}_w(1+O(\mathrm{St}_w^3))\cdot\rho\pi R^2$.
+\end{proof}
+
+\section{The Classical Limits}
+\label{sec:classical}
+
+The theorems recover the classical inviscid limits when the usual closures for the shape and the speed of the wake are added.
+
+\subsection{Rankine and Froude, and the hovering rotor}
+
+For an inviscid axial swirl-free propulsor ($\bar{L}=\bar{F}_y=\bar{Q}=0$) in the positive-power propulsive regime ($\overline{P}_{\mathrm{act}}>0$, $\bar{T}\ge 0$) under the classical actuator-disk momentum and slipstream-contraction closure ($V_w = U+\Delta u$, $A_w = A_d(U+\Delta u/2)/(U+\Delta u)$, and $\bar{T} = \rho A_w V_w \Delta u$), \eqref{eq:thm4_cyl} reduces directly to Rankine--Froude \cite{Rankine1865,Froude1889} $\eta := \bar{T}U/\overline{P}_{\mathrm{act}} \le 2/(1+\sqrt{1+T_c})$ (for $U>0$, $T_c := \bar{T}/(\frac{1}{2}\rho U^2 A_d)$) and hovering power $\overline{P}_{\mathrm{act}} \ge \bar{T}^{3/2}/\sqrt{2\rho A_d}$ at $U=0$.
+
+\subsection{Propellers with swirl}
+
+For a single-shaft rotating propeller of diameter $D$ in the positive-power propulsive regime ($C_P>0$, $C_T>0$) with thrust $T=C_T\rho n^2 D^4$, shaft power $P=C_P\rho n^3 D^5$, shaft torque $Q = \frac{C_P}{2\pi}\rho n^2 D^5$, and advance ratio $J=U/(nD)$, identifying mean shaft torque and actuation power ($\bar{Q}=Q$, $\overline{P}_{\mathrm{act}}=P$), Theorem~\ref{thm:cylinder} adds the strictly positive swirl-torque penalty $+\bar{Q}^2/(\rho A_w R_w^2 V_w)$: for \emph{any} prescribed wake cylinder $(A_w,R_w,V_w)$, this strictly raises the floor above the corresponding same-geometry axial floor $\bar{T}U + \bar{T}^2/(2\rho A_w V_w)$ whenever $C_P>0$; when one additionally retains the Rankine--Froude axial closure above (so the axial term reproduces the Rankine--Froude floor, whether pairing it with contracted or uncontracted swirl radius), the combined floor strictly tightens the Rankine--Froude ceiling whenever $C_P>0$ (evaluated in Section~\ref{sec:propellers} as an \emph{estimate} for real propellers; without the contraction of the slipstream, $R_w=D/2$, the axial term lies below Rankine--Froude).
+
+\subsection{Prandtl, Munk and Cone}
+
+Unlike the two reductions above, this one does \emph{not} come from the bound \eqref{eq:thm4_euler} with all four components (for zero-area lifting cross-sections such as a thin sheet or arc, the prism's axial density $m_{xx}(K_\varepsilon)=\rho|K_\varepsilon|\to 0$ would force $D\le 2\rho U^2|K_\varepsilon|\to 0\implies\bar{L}=0$), but from a projection on the lift alone at finite time, together with the limit \eqref{eq:thm4_lim}. For an unpowered inviscid glider ($\mu=0$, $\overline{P}_{\mathrm{act}}=0$, $\bar{T}=-D$, $V_w=U>0$), project $\tilde{\bu}(\cdot,N\tau_p)$ solely onto the $1$-dimensional vertical lift virtual-mass mode $\bu_{\hat{\be}_z,N}$ of the periodic prism $\Omega_0^{(\varepsilon)} = (\R/\Lambda_w\mathbb{Z})\times K_\varepsilon$; this yields $E_f(N\tau_p) + E_{\mathrm{int}}(0) \ge \tilde{I}_{z,\mathrm{eff}}(N\tau_p)^2/(2M_{\mathrm{virt},zz}(\widehat{\Omega}_N^{(\varepsilon)}))$ without imposing zero axial-drag tail defect on $K_\varepsilon$. Let $K\subset\R^2$ be a compact wake cross-section with connected complement $\R^2\setminus K$ (or replacing a closed contour by its filled hull), contained in a fixed open disk $B_{R_*}\subset\R^2$, and let $\{K_\varepsilon\}_{\varepsilon>0}$ be any \emph{admissible nested outer approximation} by bounded Lipschitz open neighborhoods ($K\subset K_\varepsilon\subset B_{R_*}$, connected complements $\R^2\setminus K_\varepsilon$, $\overline{K_{\varepsilon'}}\subset K_\varepsilon$ for $\varepsilon'<\varepsilon$, and $\bigcap_{\varepsilon>0}\overline{K_\varepsilon} = K$). Any two such families $\{K_\varepsilon\}$ and $\{\tilde{K}_\delta\}$ are cofinal: for each fixed $\varepsilon>0$, the nested compact sets $\overline{\tilde{K}_\delta}\setminus K_\varepsilon$ have empty intersection $K\setminus K_\varepsilon = \emptyset$, so $\tilde{K}_{\delta_0}\subset\overline{\tilde{K}_{\delta_0}}\subset K_\varepsilon$ for some $\delta_0>0$; by two-dimensional domain monotonicity and symmetry, the limiting vertical added-mass density $m_{zz}^{2\mathrm{D}}(K) := \lim_{\varepsilon\to 0^+} m_{\mathrm{virt},zz}^{2\mathrm{D}}(K_\varepsilon) \ge 0$ is uniquely well-defined and independent of the approximating family. Under the explicit inviscid lifting-sheet closure $\lim_{\varepsilon\downarrow 0}\lim_{N\to\infty}\bar{L}_{\mathrm{eff}}^{(N,\varepsilon)} = \bar{L}$, taking $N\to\infty$ via \eqref{eq:thm4_lim} and $\varepsilon\to 0^+$ yields first the undivided inequality
+\[
+  2 U^2 D\,m_{zz}^{2\mathrm{D}}(K) \;\ge\; \bar{L}^2.
+\]
+Whenever $m_{zz}^{2\mathrm{D}}(K) > 0$, dividing gives Cone's form $D \ge \bar{L}^2/(2U^2 m_{zz}^{2\mathrm{D}}(K))$ \cite{Cone1962}---in particular, for the positive-span horizontal strip $K = [-b/2,b/2]\times\{0\}$, $m_{zz}^{2\mathrm{D}}(K) = \frac{\pi}{4}\rho b^2 > 0$, recovering Prandtl--Munk $D \ge \bar{L}^2/(\frac{1}{2}\rho U^2\pi b^2)$ \cite{Prandtl1918,Munk1919}---whereas degenerate purely vertical geometries such as $K = \{-1,1\}\times[-1,1]$ have $m_{zz}^{2\mathrm{D}}(K)=0$, forcing $\bar{L}=0$ under finite drag $D<\infty$ without division by zero. For $\mu>0$ at finite horizon $N$ with unpowered gliding ($\overline{P}_{\mathrm{act},N}=0$; otherwise subtracting $\overline{P}_{\mathrm{act},N}/U$ on the right-hand side), the same vertical projection gives $D_N \ge \frac{N\tau_p(\bar{L}_{\mathrm{eff}}^{(N,\varepsilon)})^2}{2 U M_{\mathrm{virt},zz}(\widehat{\Omega}_N^{(\varepsilon)})} + \overline{\Phi}_{f,N}/U - \frac{E_f(0)+E_{\mathrm{int}}(0)}{U N\tau_p}$ (whereas at $N\to\infty$ with fixed $\mu>0$, fixed hull width, $\overline{P}_{\mathrm{act}}=0$, and finite $\overline{\Phi}_f$, whenever $\bar{L}_{\mathrm{eff}} = \lim_{N\to\infty}\bar{L}_{\mathrm{eff}}^{(N,\varepsilon)}$ exists, Theorem~\ref{thm:obstruction}(i) forces $\bar{L}_{\mathrm{eff}}=0$ and the energy inequality yields $D \ge \overline{\Phi}_f/U$).
+
+\section{Comparison with Computations and Measurements}
+\label{sec:data}
+
+\subsection{A periodic train of spheres or of vortices}
+\label{sec:train}
+
+Theorems~\ref{thm:limit} and \ref{thm:pulsed} can be made concrete for a train of equal spheres. With an axisymmetric Legendre--zeta multipole expansion ($M=20$ modes, agreeing with $M=14$ across $\Lambda_w/R\in[2.05, 20.0]$ to within $2.7\times 10^{-11}$ in $M_{\mathrm{virt}}^{\mathrm{per}}$ and $4.1\times 10^{-12}$ in $(M_{\mathrm{virt}}^{\mathrm{per}}/\Lambda_w)/(\pi\rho R^2)$, evaluated on a dense $68$-node grid with worst-case piecewise-linear midpoint error $8.27\times 10^{-5} < 10^{-4}$ across $[2.05, 16.0]$), we compute the periodic axial virtual mass $M_{\mathrm{virt}}^{\mathrm{per}}(\Lambda_w/R)$ of an infinite coaxial train of spheres of radius $R$ (Fig.~\ref{fig:dns_periodic}a). The neighbors lower each sphere's virtual mass below its isolated value $2\pi\rho R^3$ ($M_{\mathrm{virt}}^{\mathrm{per}}/M_{\mathrm{virt}}^{\mathrm{iso}} = 0.7927$ at $\Lambda_w/R=2.05$, $0.9638$ at $4.0$, $0.9976$ at $10.0$), while the virtual mass per unit length $(M_{\mathrm{virt}}^{\mathrm{per}}/\Lambda_w)/(\pi\rho R^2)$ remains strictly below the continuous-cylinder value $1$ for every $\Lambda_w/R > 2$ ($0.7734$ at $2.05$, $0.6950$ at $2.5$, $0.4819$ at $4.0$, $0.1995$ at $10.0$), as the monotonicity in Proposition~\ref{prop:virtual}(b) demands. For a periodic array of superposed Hill vortices in the continuum, the exact cell energy is $\frac{10\pi}{7} + 2\pi\zeta(3)(R/\Lambda_w)^3$ (in units $\rho U^2 R^3$), yielding continuum cell-energy-to-floor ratios $E_{\mathrm{cont}}/E_{\mathrm{flr}}^{\mathrm{per}} = 1.3747, 1.4131, 1.4239, 1.4275$ at $\Lambda_w/R \in \{2.5, 4.0, 6.0, 10.0\}$ that converge monotonically to the value $10/7 \approx 1.4286$ of a single Hill vortex \cite{Hill1894,GoelEnergy} as $\Lambda_w/R\to\infty$.
+
+We also computed the energy of such a train on three-dimensional grids, as the initial state of four Navier--Stokes simulations with the pseudospectral method of \cite[Appendix~A]{GoelEnergy}. For $R=1$ the periodic box is $12\times12\times\Lambda_w$, with $128^2\times 64$ points for $\Lambda_w/R = 2.5, 4.0$ and $128^2\times 96$ points for $6.0, 10.0$. The ratios are $E_{\mathrm{cell}}/E_{\mathrm{flr}}^{\mathrm{per}} = 1.3641, 1.3980, 1.4120, 1.4227$ (Fig.~\ref{fig:dns_periodic}a inset), which follow the exact curve for superposed Hill vortices with a $-0.34\%$ to $-1.07\%$ finite-box and grid-discretization offset (recovering the $\Lambda_w/R\to\infty$ continuum limit $10/7$ numerically requires refining the axial grid count $N_z$ and transverse box size $L_\perp/R$ jointly with $\Lambda_w/R$, since holding $N_z$ fixed while increasing $\Lambda_w/R$ coarsens the axial resolution $\Delta z$ and induces non-monotone grid-phase oscillations).
+
+The quantity $(m_{\mathrm{virt},xx}^{\mathrm{per}}/(\pi\rho R_{\mathrm{ring}}^2))^{-1/2}$ is the critical expansion of Theorem~\ref{thm:pulsed} for spherical cells (Fig.~\ref{fig:dns_periodic}b): at equal nonzero inviscid thrust $\bar{T}$ and wake elongation velocity $V_w$, a coaxial sphere-train wake lowers the periodic wake-energy \emph{floor} below that of a steady cylindrical wake of the nozzle diameter $D_0$ if and only if $2R_{\mathrm{ring}}/D_0$ exceeds the critical curve ($1.1996$ at $\Lambda_w/R_{\mathrm{ring}} = 2.5$, $1.4405$ at $4.0$, and $2.5015$ at $12.5$; because superposed Hill vortices sit at $E_{\mathrm{cont}}/E_{\mathrm{flr}}^{\mathrm{per}} = 1.4131$ at $\Lambda_w/R_{\mathrm{ring}}=4.0$, their energy falls below the steady floor only when $2R_{\mathrm{ring}}/D_0$ exceeds $1.7124$).
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig2_periodic_train.pdf}
+\caption{A periodic train of spheres of radius $R_{\mathrm{ring}}$ with the spacing $\Lambda = \Lambda_w$. (a)~Blue: the virtual mass of one sphere in the train divided by that of a single sphere. Red: the virtual mass per unit length divided by that of a cylinder of the same radius. Inset: the energy of a train of Hill vortices divided by the lower bound with the virtual mass of the train; gray is the exact value for superposed Hill vortices, the stars are the values on four three-dimensional grids, and the dotted line is the value $10/7$ for a single Hill vortex. (b)~The diameter $2R_{\mathrm{ring}}$, divided by the diameter $D_0$ of the nozzle, that a pulsed wake with spherical cells needs before its energy bound falls below that of a steady cylindrical wake of diameter $D_0$, at equal thrust and equal $V_w$ (Theorem~\ref{thm:pulsed}).}
+\label{fig:dns_periodic}
+\end{figure}
+
+\subsection{Propellers in a wind tunnel}
+\label{sec:propellers}
+
+The UIUC propeller database \cite{BrandtSelig2011,Deters2014,Dantsker2020,Dantsker2022} contains the thrust $T$, the shaft power $P$, the advance speed $U$ and the rotation rate $n$ of small propellers of diameter $D$. It does not contain the radius $R_w$ and the speed $V_w$ of the far wake, and it says nothing about vorticity outside the hull. Air is viscous, too, while the long-time bound \eqref{eq:thm4_cyl} is proved for inviscid flow. So we need a closure for the wake, and the comparisons of this section are \emph{estimates}. They are not tests of the theorems.
+
+In the dimensionless coefficients $C_T = T/(\rho n^2 D^4)$, $C_P = P/(\rho n^3 D^5)$, $J = U/(nD)$, $T_c = \frac{8}{\pi}C_T/J^2$ and $s := \sqrt{1+T_c}$, the slipstream contraction of Rankine and Froude is $\beta_w^2 := (R_w/(D/2))^2 = (1+s)/(2s)$ with $V_w/(nD) = Js$ (and $\beta_w^2 = 1/2$ in hover, $J=0$). The shaft torque is $Q = P/(2\pi n)$. Then \eqref{eq:thm4_cyl} gives the lower bounds
+\begin{equation}
+  C_{P,\mathrm{floor}} = \frac{1}{2}J C_T(1+s) + \frac{4\,C_P^2}{\pi^3 J s\,\beta_w^4} \quad (J>0), \qquad
+  C_{P,\mathrm{floor}} = \sqrt{\frac{2}{\pi}}\,C_T^{3/2} + \frac{4\sqrt{2}\,C_P^2}{\pi^{5/2} C_T^{1/2}} \quad (J=0)
+  \label{eq:uiuc_floor}
+\end{equation}
+for $C_P$. The first term is the axial one, the second comes from the swirl. Because the torque is computed from the measured power, the comparison has the form $P \ge A + BP^2$. It is a condition of consistency under the closure, not an independent measurement of the swirl and not a universal limit of efficiency.
+
+The result for all $27{,}463$ operating points with positive thrust (Figure~\ref{fig:uiuc_data}; Appendix~\ref{app:uiuc} contains the complete account):
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Forward flight, $23{,}318$ points.} The bound never exceeds the measured power. The axial term alone reaches $0.980$ of it (median $0.701$), and both terms together reach $0.993$ (median $0.719$).
+  \item \emph{Hover, $4{,}145$ points.} The bound never exceeds the measured power. The axial term, the classical figure of merit, reaches $0.854$ (median $0.539$), and both terms reach $0.883$ (median $0.597$). The swirl term is $8.77\%$ of the bound in the median, against $1.82\%$ in forward flight.
+  \item \emph{The closest point.} For the propeller APC~16$\times$10E at $5{,}992$ revolutions per minute ($J=0.4417$, $\eta=80.50\%$) the swirl term raises the bound from $98.04\%$ to $99.30\%$ of the measured power. The $0.70\%$ that remain for all losses at the blades show how much the outcome depends on the closure.
+  \item \emph{Another closure can fail.} The outcome depends on the choice $V_w = U+\Delta u$, the speed of the slipstream that gives the Rankine--Froude limit. With the lower speed $U+\Delta u/2$ of the vortex sheet at the edge of the slipstream and the same contracted radius, which does not match the momentum balance of the closure, the bound exceeds the measured power at $1{,}745$ of the $23{,}318$ points ($1{,}190$ with the axial term alone).
+\end{enumerate}
+
+\section{Limits of the Theorems, and an Open Question}
+\label{sec:discussion}
+
+\begin{enumerate}
+  \item \emph{Pulsed jets.} Inside a fixed cylinder of radius $R_w$ around the wake, the monotonicity of the virtual mass and the Schur complement (Theorem~\ref{thm:pulsed}) prove that the continuous cylinder maximizes $m_{\mathrm{eff},xx}^{\mathrm{per}}$ and $m_{\mathrm{virt},xx}^{\mathrm{per}}$; thus in \eqref{eq:thm4_euler} at equal nonzero thrust $\bar{T}$ and wake elongation velocity $V_w$, pulsed jets from a fixed nozzle $D_0$ cannot lower the wake-energy floor below steady jets without radial vortex-ring expansion $R_{\mathrm{ring}} > D_0/2$ (which is necessary and not sufficient).
+  \item \emph{Viscous wakes.} For $\mu>0$ and finite long-time means, Theorem~\ref{thm:obstruction}(i) says that the captured force of a hull of fixed radius vanishes along a sequence of periods, and that it vanishes altogether when its long-time limit exists. So the wake energy bounds the power of viscous propulsion at finite times, through \eqref{eq:thm4_finite}. We have no analytical bound for the tail defect $\Delta\bP_{\mathrm{tail}}(N\tau_p)$ when $\mu>0$. The long-time bound \eqref{eq:thm4_euler} concerns inviscid wakes with compact vorticity.
+  \item \emph{Vortex sheets.} The bound \eqref{eq:thm4_finite} holds for all flows of finite energy in the setting of Section~\ref{sec:setting}, also with tangential vortex sheets.
+  \item \emph{Measurements.} Real propellers work in a viscous fluid, and the radius $R_w$ and the speed $V_w$ of their far wakes were not measured. Our comparisons are estimates under a closure or comparisons of regimes, not tests of the theorems.
+\end{enumerate}
+
+\textbf{Question (optimal pulses).} Given a finite-time piston-cylinder stroke from a nozzle of fixed diameter $D_0$, what time-dependent ejection program maximizes the axial virtual mass $M_{\mathrm{virt},xx}(\Omega(\tau))$ of the hull $\Omega(\tau)$ of the ejected vorticity, relative to the work $W_{\mathrm{in}}(\tau)$ of the stroke, before the vortex ring pinches off?
+
+\appendix
+\section{Details of the Comparison with Propellers}
+\label{app:uiuc}
+
+We use the entire open-access UIUC Propeller Data Site (Volumes~1--4; Brandt and Selig \cite{BrandtSelig2011}, Deters et al.\ \cite{Deters2014}, and Dantsker et al.\ \cite{Dantsker2020,Dantsker2022}, retrieved December~26, 2026), with wind-tunnel measurements of the thrust, the shaft power and the advance ratio $J = U/(nD)$ of small propellers for models and unmanned aircraft. The four volumes list $1{,}991$ data files, of which $1{,}987$ could be downloaded (four links in Volume~1 are dead): $1{,}592$ dynamic advance-ratio files, $262$ static hovering files ($1{,}854$ operating files total, of which $1{,}851$ contain valid $C_T>0$ operating points after $3$ dynamic files containing exclusively $C_T\le 0$ windmilling points are excluded), and $133$ blade-geometry files. According to the four catalogs of the site, the $1{,}851$ valid files belong to $256$ propeller configurations ($254$ with forward speed, $254$ in hover; variants of the blade number and of the pitch count separately, several specimens of the same propeller count once). One propeller, the APC Free Flight $9\times 4$, seems to stand in two volumes under two names; if it counts once, there are $255$ configurations. The statistics of the operating points do not depend on this.
+
+To test sensitivity to the swirl-radius assumption, we also evaluate (i)~a hybrid Rankine--Froude-axial plus uncontracted-radius swirl floor ($\beta_w=1$ in the torque term only), and (ii)~a fixed-speed uncontracted-cylinder sensitivity floor ($\beta_w = 1$ in \emph{both} axial and swirl terms of \eqref{eq:thm4_cyl} while holding $V_w/(nD)$ at the Rankine--Froude contracted speed $Js$ for $J>0$ and $\sqrt{8C_T/\pi}$ in hover, where the axial term becomes $JC_T + 2C_T^2/(\pi Js)$ for $J>0$ and $(2\pi)^{-1/2}C_T^{3/2}$, i.e.\ half the contracted hover floor, at $J=0$).
+
+The files with forward speed contain $25{,}970$ rows. Excluding the $2{,}652$ rows without thrust ($C_T \le 0$, windmilling or braking; no other row was excluded) leaves $23{,}318$ rows in $1{,}589$ files. ($417$ of them repeat another row of the same file; without the repetitions the median $0.7192$ below becomes $0.7221$, and all maxima stay the same.) Every point satisfies the bound (Fig.~\ref{fig:uiuc_data}). The axial Rankine--Froude saturation ratio $C_{P,\mathrm{FR}}/C_P = \eta/\eta_{\mathrm{FR}}$ has median $0.7009$ and maximum $0.98042$; with the swirl term of \eqref{eq:uiuc_floor} the maximum rises to $0.99304$ under consistent Rankine--Froude contraction (median $0.7192$) and $0.98950$ under Rankine--Froude axial plus uncontracted-radius swirl (with $\beta_w=1$ in both terms the maximum is $0.96790$ and the median $0.6671$). At the point that comes closest to the bound (APC~16$\times$10E at $5{,}992\;\mathrm{RPM}$, $J=0.4417$, $C_T=0.08135$, $C_P=0.04464$, $\eta=80.50\%$), adding the shaft-torque swirl floor lifts contracted saturation from $98.04\%$ to $99.30\%$ of measured shaft power, accounting for $64\%$ of the remaining gap between measured power and the axial ideal limit (this leaves only $0.70\%$ for the profile, tip and viscous losses, which shows how sensitive the inviscid closure is to the unmeasured viscous widening of the wake). In hover ($4{,}145$ rows in $262$ files, none excluded) every point satisfies the bound, too: the classical figure of merit peaks at $0.85446$ (median $0.5394$; APC~18$\times$8E at $5{,}947\;\mathrm{RPM}$), rising to $0.88304$ under consistent contraction (median $0.5969$), $0.86160$ under Rankine--Froude axial plus uncontracted swirl, and $0.43437$ under the fully uncontracted $\beta_w=1$ cylinder closure (median $0.2840$); the median share of the swirl term in the bound is $1.82\%$ with forward speed and $8.77\%$ in hover. Table~\ref{tab:exp_benchmarks} collects these results and compares, in words only, with experiments on oscillating foils and pulsed jets \cite{Anderson1998,Krueger2003,Krueger2005,Floryan2017,VanBuren2019}.
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Comparison with experiments. An \emph{estimate} uses a closure for the wake, \emph{scale} means a comparison of regimes in words. RF is the Rankine--Froude closure, FM the figure of merit.}
+\label{tab:exp_benchmarks}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Theorem} & \textbf{Class} & \textbf{Measured} & \textbf{Comparison} \\
+\midrule
+UIUC propellers, forward speed \cite{BrandtSelig2011,Deters2014,Dantsker2020,Dantsker2022} & \ref{thm:cylinder} & \emph{estimate} & $25{,}970$ points, $2{,}652$ of them without thrust; $23{,}318$ used & bound/power at most $0.9804$ (axial, RF), $0.9930$ (axial and swirl, RF), $0.9895$ (axial RF, swirl with $\beta_w=1$) \\
+\addlinespace[3pt]
+UIUC propellers, hover \cite{BrandtSelig2011,Deters2014,Dantsker2020,Dantsker2022} & \ref{thm:cylinder} & \emph{estimate} & $4{,}145$ points, all used & bound/power at most $0.8545$ (axial, equal to FM), $0.8830$ (axial and swirl, RF), $0.8616$ (axial RF, swirl with $\beta_w=1$) \\
+\addlinespace[3pt]
+Oscillating hydrofoil \cite{Anderson1998} & \ref{thm:cylinder} & \emph{scale} & Peak measured $\eta = 87\%$ in $\mathrm{St}\in[0.25, 0.40]$ (reverse von K\'arm\'an wake) & Consistent with the RF ceiling at moderate loading ($\eta_{\mathrm{FR}} \ge 0.87$ for $T_c \le 0.687$) \\
+\addlinespace[3pt]
+Pulsed starting jet \cite{Krueger2003,Krueger2005} & \ref{thm:pulsed} & \emph{scale} & Single-pulse thrust optimum peaks near $L/D\approx 4$ via ring formation and nozzle overpressure \cite{Krueger2003}; repeated-pulse thrust augmentation depends on pulsing frequency and duty cycle \cite{Krueger2005} & In line with the need for radial expansion ($R_{\mathrm{ring}}>D_0/2$); nozzle overpressure and pulse interactions also contribute, and $\Lambda_w/R_{\mathrm{ring}}$ is not tabulated \\
+\addlinespace[3pt]
+Heaving and pitching foils \cite{Floryan2017,VanBuren2019} & \ref{thm:finite} & \emph{scale} & Added-mass + circulatory wake scaling of thrust and power across $\mathrm{St}$ & Consistent with a wake energy that is governed by virtual mass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BrandtSelig2011} J.~B.~Brandt and M.~S.~Selig, \emph{Propeller performance data at low {R}eynolds numbers}, in: 49th AIAA Aerospace Sciences Meeting, 2011, AIAA 2011-1255. \href{https://doi.org/10.2514/6.2011-1255}{doi:10.2514/6.2011-1255}.
+
+\bibitem{Deters2014} R.~W.~Deters, G.~K.~Ananda Krishnan, and M.~S.~Selig, \emph{Reynolds number effects on the performance of small-scale propellers}, in: 32nd AIAA Applied Aerodynamics Conference, 2014, AIAA 2014-2151. \href{https://doi.org/10.2514/6.2014-2151}{doi:10.2514/6.2014-2151}.
+
+\bibitem{Dantsker2020} O.~Dantsker, M.~Caccamo, R.~W.~Deters, and M.~S.~Selig, \emph{Performance testing of {A}ero-{N}aut {CAM} folding propellers}, in: AIAA AVIATION 2020 FORUM, 2020, AIAA 2020-2762. \href{https://doi.org/10.2514/6.2020-2762}{doi:10.2514/6.2020-2762}.
+
+\bibitem{Dantsker2022} O.~D.~Dantsker, M.~Caccamo, R.~W.~Deters, and M.~Selig, \emph{Performance testing of {APC} electric fixed-blade {UAV} propellers}, in: AIAA AVIATION 2022 Forum, 2022, AIAA 2022-4020. \href{https://doi.org/10.2514/6.2022-4020}{doi:10.2514/6.2022-4020}.
+
+\bibitem{Rankine1865} W.~J.~M.~Rankine, \emph{On the mechanical principles of the action of propellers}, Transactions of the Institution of Naval Architects \textbf{6} (1865), 13--39.
+
+\bibitem{Froude1889} R.~E.~Froude, \emph{On the part played in propulsion by differences of fluid pressure}, Transactions of the Institution of Naval Architects \textbf{30} (1889), 390--405.
+
+\bibitem{Prandtl1918} L.~Prandtl, \emph{Tragfl{\"u}geltheorie. {I}. {M}itteilung}, Nachrichten von der Gesellschaft der Wissenschaften zu G{\"o}ttingen, Mathematisch-Physikalische Klasse (1918), 451--477.
+
+\bibitem{Munk1919} M.~M.~Munk, \emph{The Minimum Induced Drag of Aerofoils}, NACA Report 121, National Advisory Committee for Aeronautics, 1921.
+
+\bibitem{Cone1962} C.~D.~Cone, \emph{The Theory of Induced Lift and Minimum Induced Drag of Nonplanar Lifting Systems}, NASA Technical Report R-139, National Aeronautics and Space Administration, 1962.
+
+\bibitem{HallHall1996} K.~C.~Hall and S.~R.~Hall, \emph{Minimum induced power requirements for flapping flight}, Journal of Fluid Mechanics \textbf{323} (1996), 285--315. \href{https://doi.org/10.1017/S0022112096000924}{doi:10.1017/S0022112096000924}.
+
+\bibitem{SunadaEllington2000} S.~Sunada and C.~P.~Ellington, \emph{Approximate added-mass method for estimating induced power for flapping flight}, AIAA Journal \textbf{38} (2000), 1313--1321. \href{https://doi.org/10.2514/2.1124}{doi:10.2514/2.1124}.
+
+\bibitem{Dabiri2006} J.~O.~Dabiri, \emph{Note on the induced {L}agrangian drift and added-mass of a vortex}, Journal of Fluid Mechanics \textbf{547} (2006), 105--113. \href{https://doi.org/10.1017/S0022112005007585}{doi:10.1017/S0022112005007585}.
+
+\bibitem{GoelEnergy} D.~Goel, \emph{Hill's Spherical Vortex Dissipates Less Energy Than Any Rival of Equal Impulse in the Same Ball}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25660632}{doi:10.5281/zenodo.\detokenize{25660632}}.
+
+\bibitem{Galdi2002} G.~P.~Galdi, \emph{On the motion of a rigid body in a viscous liquid: a mathematical analysis with applications}, in: Handbook of Mathematical Fluid Dynamics \textbf{1}, Elsevier, 2002, 653--791.
+
+\bibitem{Temam2001} R.~Temam, \emph{Navier--Stokes Equations: Theory and Numerical Analysis}, AMS Chelsea Publishing, Providence, RI, 2001.
+
+\bibitem{Saffman1992} P.~G.~Saffman, \emph{Vortex Dynamics}, Cambridge University Press, Cambridge, 1992.
+
+\bibitem{WuMaZhou2006} J.-Z.~Wu, H.-Y.~Ma, and M.-D.~Zhou, \emph{Vorticity and Vortex Dynamics}, Springer-Verlag, Berlin, 2006.
+
+\bibitem{Noca1999} F.~Noca, D.~Shiels, and D.~Jeon, \emph{A comparison of methods for evaluating time-dependent fluid-dynamic forces on bodies, using only velocity fields and their derivatives}, Journal of Fluids and Structures \textbf{13} (1999), 551--578. \href{https://doi.org/10.1006/jfls.1999.0219}{doi:10.1006/jfls.1999.0219}.
+
+\bibitem{Galdi2011} G.~P.~Galdi, \emph{An Introduction to the Mathematical Theory of the {N}avier--{S}tokes Equations: Steady-State Problems}, 2nd edition, Springer, New York, 2011.
+
+\bibitem{GiraultRaviart1986} V.~Girault and P.-A.~Raviart, \emph{Finite Element Methods for {N}avier--{S}tokes Equations: Theory and Algorithms}, Springer-Verlag, Berlin, 1986.
+
+\bibitem{Lamb1932} H.~Lamb, \emph{Hydrodynamics}, 6th edition, Cambridge University Press, Cambridge, 1932.
+
+\bibitem{PolyaSzego1951} G.~P{\'o}lya and G.~Szeg{\H{o}}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, Princeton, NJ, 1951.
+
+\bibitem{HornJohnson2013} R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd edition, Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Hill1894} M.~J.~M.~Hill, \emph{On a spherical vortex}, Philosophical Transactions of the Royal Society of London A \textbf{185} (1894), 213--245. \href{https://doi.org/10.1098/rsta.1894.0006}{doi:10.1098/rsta.1894.0006}.
+
+\bibitem{Anderson1998} J.~M.~Anderson, K.~Streitlien, D.~S.~Barrett, and M.~S.~Triantafyllou, \emph{Oscillating foils of high propulsive efficiency}, Journal of Fluid Mechanics \textbf{360} (1998), 41--72. \href{https://doi.org/10.1017/S0022112097008392}{doi:10.1017/S0022112097008392}.
+
+\bibitem{Krueger2003} P.~S.~Krueger and M.~Gharib, \emph{The significance of vortex ring formation to the impulse and thrust of a starting jet}, Physics of Fluids \textbf{15} (2003), 1271--1281. \href{https://doi.org/10.1063/1.1564600}{doi:10.1063/1.1564600}.
+
+\bibitem{Krueger2005} P.~S.~Krueger and M.~Gharib, \emph{Thrust augmentation and vortex ring evolution in a fully-pulsed jet}, AIAA Journal \textbf{43} (2005), 792--801. \href{https://doi.org/10.2514/1.9978}{doi:10.2514/1.9978}.
+
+\bibitem{Floryan2017} D.~Floryan, T.~Van Buren, C.~W.~Rowley, and A.~J.~Smits, \emph{Scaling the propulsive performance of heaving and pitching foils}, Journal of Fluid Mechanics \textbf{822} (2017), 386--397. \href{https://doi.org/10.1017/jfm.2017.302}{doi:10.1017/jfm.2017.302}.
+
+\bibitem{VanBuren2019} T.~Van Buren, D.~Floryan, and A.~J.~Smits, \emph{Scaling and performance of simultaneously heaving and pitching foils}, AIAA Journal \textbf{57} (2019), 3666--3677. \href{https://doi.org/10.2514/1.J056635}{doi:10.2514/1.J056635}.
+
+\end{thebibliography}
+
+\end{document}
