@@ -1,0 +1,37 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Wake.Cell.exists_unique_field",
+    "Wake.Cell.density_form",
+    "Wake.Cell.density_posDef",
+    "Wake.long_hulls",
+    "Wake.finite_time",
+    "Wake.tail_defect",
+    "Wake.tail_defect_zero",
+    "Wake.inviscid_limit",
+    "Wake.viscous_captured",
+    "Wake.viscous_incompatible",
+    "Wake.endpoint_growth",
+    "Wake.cycle_growth",
+    "Wake.cylinder_bound",
+    "Wake.cylinder_inviscid",
+    "Wake.cylinder_finite",
+    "Wake.axis_shift",
+    "Wake.axis_shift_hull",
+    "Wake.axial_floor",
+    "Wake.free_floor",
+    "Wake.density_order",
+    "Wake.axisymmetric_density",
+    "Wake.pulsed_criterion",
+    "Wake.thin_disks",
+    "Wake.not_sufficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

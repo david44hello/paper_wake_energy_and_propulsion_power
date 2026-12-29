@@ -1,0 +1,30 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Section 2 (the periodic field of a rigid motion exists and is unique)	Section 2	Wake.Cell.exists_unique_field	PROVED	The field is solenoidal and periodic, equals the motion in the cell, and is a limit of gradients outside. No regularity of the boundary is needed.	yes
+Section 2 (the density and the energy of one period)	Section 2	Wake.Cell.density_form	PROVED	The period times the quadratic form of the density is twice the kinetic energy of one period, in the cell and outside.	yes
+Section 2 (the density is positive definite)	Section 2	Wake.Cell.density_posDef	PROVED	For positive fluid density.	yes
+Theorem 1 (Long hulls)	Section 3	Wake.long_hulls	PROVED	As printed, wherever the hull stands on the axis. The assumptions on the hull are those of Section 2.	yes
+Theorem 2 (Finite time), the bound	Section 3	Wake.finite_time	PROVED	For every viscosity and without a hypothesis on the support of the vorticity. The assumptions on the shape of the hull are not needed.	yes
+Theorem 2 (Finite time), the captured force and the tail defect	Section 3	Wake.tail_defect	PROVED	Under the impulse balance, as printed.	yes
+Theorem 2 (Finite time), the tail defect vanishes under confinement	Section 3	Wake.tail_defect_zero	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory).	yes
+Theorem 3 (Inviscid flow, long time)	Section 3	Wake.inviscid_limit	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory). Confinement is assumed at the ends of the periods from the second on.	yes
+Theorem 4 (i) (Viscous flow, long time)	Section 3	Wake.viscous_captured	PROVED	For a regular hull. The sequence, the full limit, the vanishing wake-energy term and the reduced energy inequality. No hypothesis on the support of the vorticity.	yes
+Theorem 4 (ii) (Viscous flow, long time)	Section 3	Wake.viscous_incompatible	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory). The limit of the mean load (forces and axial torque) is a hypothesis.	yes
+Theorem 4 (iii), the ends of the periods	Section 3	Wake.endpoint_growth	PROVED	The regularity at the ends of the periods is a hypothesis: the velocity has a square integrable gradient there and the surface velocity on the body.	yes
+Theorem 4 (iii), almost every time	Section 3	Wake.cycle_growth	PROVED	The region of the vorticity may change with time inside a tube of fixed radius, from a fixed distance ahead of the body to a distance proportional to the number of periods behind it.	yes
+Theorem 5, the density of a cell in a cylinder	Section 3	Wake.cylinder_bound	PROVED	As printed, for cells without a condition on the boundary.	yes
+Theorem 5, the inviscid bound	Section 3	Wake.cylinder_inviscid	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory). Hypotheses of Theorem 3.	yes
+Theorem 5, finitely many periods	Section 3	Wake.cylinder_finite	PROVED	The matrix bound with the factor 1 + C/N, the bound for the power, and the size of the difference from the periodic cylinder.	yes
+Theorem 5, change of the reference axis for the periodic cell	Section 3	Wake.axis_shift	PROVED	Congruence of the density, and the same wake-energy term for the load transformed by the transposed matrix. That the torque changes in this way is not derived in Lean.	yes
+Theorem 5, change of the reference axis for the hull	Section 3	Wake.axis_shift_hull	PROVED	The same for the virtual mass of the hull with at least one cell.	yes
+Theorem 6, zero transverse forces and torque	Section 3	Wake.axial_floor	PROVED	For positive fluid density and growth speed, the effective axial density governs the term.	yes
+Theorem 6, free transverse forces and torque	Section 3	Wake.free_floor	PROVED	For positive fluid density and growth speed, the minimum over the free components is attained.	yes
+Theorem 6, the order of the axial densities	Section 3	Wake.density_order	PROVED	Effective axial density, axial density and the density of the cylinder, for positive fluid density.	yes
+Theorem 6, cells symmetric about the axis	Section 3	Wake.axisymmetric_density	PROVED	For positive fluid density, the two axial densities agree.	yes
+Theorem 6, thin disks	Section 3	Wake.thin_disks	PROVED	Given Lamb's virtual mass of a single thin disk (LambDisk). For positive fluid density and a period longer than four radii the axial density of oblate spheroids is monotone in the thickness, and the error has one constant for all such radii and periods.	yes
+Theorem 6, comparison with a steady wake	Section 3	Wake.pulsed_criterion	PROVED	At the same nonzero thrust and positive growth speed, for positive fluid density: both equivalences and the necessary condition on the radius.	yes
+Theorem 6, the radius alone is not sufficient	Section 3	Wake.not_sufficient	PROVED	For positive fluid density, every radius and every nozzle there is a regular cell, symmetric about the axis, whose closure reaches the radius and has a larger term at every nonzero thrust and positive growth speed, with zero or with free side loads.	yes
+Rankine and Froude, with the closure of the actuator disk	Section 5	Wake.rankine_froude	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory). For positive mean speed and positive mean power. Strict when the mean shaft torque is not zero. The side forces need not vanish.	no
+The hovering rotor, with the closure of the actuator disk	Section 5	Wake.hovering	PROVED	Given the cited theorem on exterior potentials (ExteriorTheory).	no
+Swirl estimates for propellers beyond the strict inequality	Section 5		NOT FORMALIZED	The estimates with the radius of a real propeller are not in Lean.	no
+Prandtl, Munk and Cone, with the closure of the lifting sheet	Section 5		NOT FORMALIZED	The projection on the lift alone and the plane added mass are not in Lean.	no
+Comparison with computations and measurements	Section 6 and Appendix A		NOT FORMALIZED	Numbers, data and computations are not in Lean.	no

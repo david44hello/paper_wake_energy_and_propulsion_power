@@ -1,0 +1,46 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import Wake.Classical
+public import Wake.Comparison
+public import Wake.Cone
+public import Wake.CrossField
+public import Wake.Definitions
+public import Wake.Disks
+public import Wake.EndDomain
+public import Wake.Flux
+public import Wake.Geometry
+public import Wake.Glue
+public import Wake.Growth
+public import Wake.Harmonic
+public import Wake.Impulse
+public import Wake.Isolated
+public import Wake.Limit
+public import Wake.Lipschitz
+public import Wake.Lower
+public import Wake.NoSlip
+public import Wake.Pairing
+public import Wake.PerField
+public import Wake.PeriodicDense
+public import Wake.Plane
+public import Wake.PlaneTrim
+public import Wake.Poincare
+public import Wake.Ramp
+public import Wake.Region
+public import Wake.Riesz
+public import Wake.Rows
+public import Wake.Shell
+public import Wake.Slices
+public import Wake.Sobolev
+public import Wake.Symmetry
+public import Wake.TestFields
+public import Wake.TheoremFive
+public import Wake.TheoremFour
+public import Wake.TheoremFourGrowth
+public import Wake.TheoremSix
+public import Wake.TheoremsOneToThree
+public import Wake.Trim
+public import Wake.Tube
+public import Wake.Unfold
+public import Wake.Upper
+public import Wake.Viscous

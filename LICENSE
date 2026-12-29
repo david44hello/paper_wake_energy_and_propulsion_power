@@ -1,0 +1,8 @@
+Copyright (C) Dave Goel 2026--now. All rights reserved.
+
+These terms cover the original Lean files and documentation in this
+repository. The paper retains its own publication terms.
+
+The material adapted from QICLean in lean/Vortex/External/Reflection.lean
+retains its original terms. See lean/NOTICE for attribution and
+lean/licenses/QICLean.txt for the full third-party license.

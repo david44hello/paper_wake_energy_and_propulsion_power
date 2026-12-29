@@ -15,18 +15,28 @@ A propeller that pulls a load, a hovering rotor or a lifting wing leaves momentu
 - `paper/wake_energy_and_propulsion_power_v1.pdf`: the paper (v1, 17 pages).
 - `paper/wake_energy_and_propulsion_power_v1.tex`: its LaTeX source.
 - `paper/fig1_propellers.pdf, paper/fig2_periodic_train.pdf`: the figures.
+- `lean/`: Lean 4 formalization (`RegistryChallenge.lean`, `RegistrySolution.lean`, `Wake/`, `CLAIM_MAP.tsv`, `WHAT_TO_READ.md`, `scripts/check.sh`).
+- `LICENSE`: copyright and licensing terms.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 source: https://github.com/david44hello/paper_wake_energy_and_propulsion_power/tree/main/lean
+
+The `lean/` folder contains a Lean 4 formalization of all main theorems of version 1 of the paper (`24` compared statements, checked with Lean 4, `nanoda`, and `lake comparator`, with no custom axioms and no step of the paper's own proofs assumed). Two cited results from the literature are supplied as explicit named hypotheses rather than proved in this repository: exterior potentials on Lipschitz domains (`ExteriorTheory`, Galdi 2011; Girault–Raviart 1986, used in 4 statements) and the thin-disk virtual mass limit (`LambDisk`, Lamb 1932 §108, used in 1 statement); `19` of the `24` compared statements use neither hypothesis. The limits of Prandtl, Munk and Cone (Section 5) and the numerical comparisons (Section 6 and Appendix A) are not in Lean (details in [`lean/README.md`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/lean/README.md) and [`lean/WHAT_TO_READ.md`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/lean/WHAT_TO_READ.md)).
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and original Lean 4 files (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/LICENSE).
+- Material adapted from QICLean in `lean/Vortex/External/Reflection.lean` retains its original Apache-2.0 license; see [`lean/NOTICE`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/lean/NOTICE) and [`lean/licenses/QICLean.txt`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/lean/licenses/QICLean.txt).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 16:05:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981703** (`2026-12-26 16:21:57 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 16:05:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981703** (`2026-12-26 16:21:57 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_wake_energy_and_propulsion_power/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (112 files: `lean/`) | RFC 3161 (DigiCert): `2026-12-29 23:09:19 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 23:09 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

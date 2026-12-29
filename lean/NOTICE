@@ -1,0 +1,10 @@
+The reflection integral in Vortex/External/Reflection.lean is adapted from
+QICLean/Analysis/Calculus/LiebScalarIntegral.lean by Sirui Lu.
+
+Copyright (c) 2026 Sirui Lu and TNLean contributors. All rights reserved.
+Licensed under the Apache License, Version 2.0, reproduced in licenses/QICLean.txt.
+
+https://github.com/LionSR/QICLean/blob/a3085f39dce97912047478dd0f215e6cb79c5ccf/QICLean/Analysis/Calculus/LiebScalarIntegral.lean
+
+Only the integral and the facts needed in its proof are included. The imports,
+namespace and visibility have been adapted for this library.
